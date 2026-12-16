@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="om" style="color-scheme: light;">
+<html lang="om" style="background-color: #ffffff; color: #0f172a; color-scheme: light only;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#ffffff">
     <title>HowLow - Caalbaasii Gatii Gadi Aanaa Addaa</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,37 +12,71 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         :root {
             color-scheme: light only;
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-soft: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
         }
-        html, body {
-            font-family: 'Inter', sans-serif;
+        html, body, #customerView, #emptyAuctionsView, header, footer {
+            font-family: 'Inter', sans-serif !important;
             background-color: #ffffff !important;
-            color: #1e293b !important;
+            color: #0f172a !important;
             color-scheme: light only !important;
         }
-        main, section, header, footer, div {
-            color-scheme: light only;
+        .hl-card {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #e2e8f0 !important;
+        }
+        .hl-soft {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #e2e8f0 !important;
+        }
+        .hl-input {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .hl-muted {
+            color: #64748b !important;
+        }
+        @media (prefers-color-scheme: dark) {
+            html, body, #customerView, #emptyAuctionsView, header, footer, .hl-card {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .hl-soft {
+                background-color: #f8fafc !important;
+                color: #0f172a !important;
+            }
+            .hl-input {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+            }
         }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen pb-12 bg-white">
+<body style="background-color: #ffffff; color: #0f172a;" class="min-h-screen pb-12">
 
     <!-- Top Navigation Bar -->
-    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40">
+    <header style="background-color: #ffffff; color: #0f172a;" class="border-b border-slate-200/80 sticky top-0 z-40">
         <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <button type="button" onclick="resetCustomerForm()" class="text-slate-600 hover:text-slate-900">
+                <button type="button" onclick="resetCustomerForm()" style="color: #334155;" class="hover:text-slate-900">
                     <i class="fa-solid fa-arrow-left text-base"></i>
                 </button>
                 <div class="select-none">
                     <div class="flex items-center space-x-1.5">
-                        <span class="font-bold text-sm text-slate-900">Home - HowLow</span>
-                        <span id="headerLiveBadge" class="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">Live</span>
+                        <span style="color: #0f172a;" class="font-bold text-sm">Home - HowLow</span>
+                        <span id="headerLiveBadge" style="background-color: #dc2626; color: #ffffff;" class="text-[10px] font-bold px-1.5 py-0.5 rounded">Live</span>
                     </div>
-                    <p class="text-[11px] text-slate-400"><span id="headerViewsCount">0</span> views • <span id="headerBidCount">0</span> bids</p>
+                    <p class="hl-muted text-[11px]"><span id="headerViewsCount">0</span> views • <span id="headerBidCount">0</span> bids</p>
                 </div>
             </div>
 
-            <button type="button" onclick="resetCustomerForm()" class="text-slate-500 hover:text-slate-800 p-1">
+            <button type="button" onclick="resetCustomerForm()" style="color: #475569;" class="hover:text-slate-800 p-1">
                 <i class="fa-solid fa-xmark text-base"></i>
             </button>
         </div>
@@ -49,36 +84,38 @@
 
     <!-- Yeroo Admin Meeshaa Hin Daballe Mul'ata -->
     <section id="emptyAuctionsView" class="hidden max-w-md mx-auto px-3.5 mt-8">
-        <div class="bg-white rounded-2xl p-6 text-center border border-slate-200/80 space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto text-lg">
+        <div class="hl-card rounded-2xl p-6 text-center border space-y-2">
+            <div class="hl-soft w-12 h-12 rounded-2xl flex items-center justify-center mx-auto text-lg">
                 <i class="fa-solid fa-box-open"></i>
             </div>
-            <h2 class="text-base font-extrabold text-slate-900">Yeroo ammaa meeshaan caalbaasii hin jiru</h2>
-            <p class="text-xs text-slate-500">Yeroo meeshaan haaraan gadhiifamu as irratti kallattiin ni mul'ata.</p>
+            <h2 style="color: #0f172a;" class="text-base font-extrabold">Yeroo ammaa meeshaan caalbaasii hin jiru</h2>
+            <p class="hl-muted text-xs">Yeroo meeshaan haaraan gadhiifamu as irratti kallattiin ni mul'ata.</p>
         </div>
     </section>
 
     <!-- ========================================== -->
     <!-- FUULA MAAMILAA (CUSTOMER VIEW)             -->
     <!-- ========================================== -->
-    <main id="customerView" class="hidden max-w-md mx-auto px-3.5 mt-3.5 space-y-3.5 bg-white">
+    <main id="customerView" style="background-color: #ffffff; color: #0f172a;" class="hidden max-w-md mx-auto px-3.5 mt-3.5 space-y-3.5">
 
         <!-- Featured Items Header + Arrow Navigation -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/70 space-y-3">
+        <div class="hl-card rounded-2xl p-4 border space-y-3">
             <div class="flex items-start justify-between">
                 <div class="pr-2">
-                    <h1 class="text-xl font-bold text-slate-900 tracking-tight">Featured Items</h1>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                    <h1 style="color: #0f172a;" class="text-xl font-bold tracking-tight">Featured Items</h1>
+                    <p class="hl-muted text-xs mt-1 leading-relaxed">
                         Bid and win great deals. Our auction process is simple, efficient, and transparent.
                     </p>
                 </div>
                 <div class="flex items-center space-x-2 shrink-0 pt-1">
                     <button type="button" onclick="prevCustomerItem()"
-                        class="w-7 h-7 rounded-full bg-white border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-800 transition">
+                        style="background-color: #ffffff; color: #0f172a; border-color: #cbd5e1;"
+                        class="w-7 h-7 rounded-full border hover:bg-slate-50 flex items-center justify-center transition">
                         <i class="fa-solid fa-arrow-left text-xs"></i>
                     </button>
                     <button type="button" onclick="nextCustomerItem()"
-                        class="w-7 h-7 rounded-full bg-[#0ea5e9] hover:bg-[#0284c7] text-white flex items-center justify-center transition">
+                        style="background-color: #0ea5e9; color: #ffffff;"
+                        class="w-7 h-7 rounded-full hover:bg-[#0284c7] flex items-center justify-center transition">
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </button>
                 </div>
@@ -89,92 +126,92 @@
         </div>
 
         <!-- Injifataa Ifatti Yeroo Labsamu Qofa Mul'ata -->
-        <div id="publicWinnerAnnouncement" class="hidden bg-amber-50/90 border-2 border-amber-400 rounded-2xl p-4 text-center">
+        <div id="publicWinnerAnnouncement" style="background-color: #fffbeb; color: #0f172a;" class="hidden border-2 border-amber-400 rounded-2xl p-4 text-center">
             <i class="fa-solid fa-crown text-2xl text-amber-500 mb-1"></i>
             <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-700">Caalbaasiin Xumurameera!</p>
-            <h3 class="text-sm font-bold text-slate-800 mt-0.5">Injifataa Badhaasa Meeshaa:</h3>
-            <p id="publicWinnerName" class="text-xl font-black text-slate-900 mt-1">---</p>
-            <p id="publicWinnerPhone" class="text-xs text-slate-600">---</p>
-            <div class="mt-2 inline-block bg-white px-3 py-1 rounded-full border border-amber-300 text-xs font-bold text-emerald-700">
+            <h3 style="color: #1e293b;" class="text-sm font-bold mt-0.5">Injifataa Badhaasa Meeshaa:</h3>
+            <p id="publicWinnerName" style="color: #0f172a;" class="text-xl font-black mt-1">---</p>
+            <p id="publicWinnerPhone" class="hl-muted text-xs">---</p>
+            <div style="background-color: #ffffff;" class="mt-2 inline-block px-3 py-1 rounded-full border border-amber-300 text-xs font-bold text-emerald-700">
                 Gatii Injifataa: <span id="publicWinningAmount">---</span>
             </div>
         </div>
 
         <!-- Yeroo Caalbaasiin Xumurame Garuu Admin Hin Labsin -->
-        <div id="waitingAdminNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-center text-xs text-amber-900 font-semibold">
+        <div id="waitingAdminNotice" style="background-color: #fffbeb; color: #78350f;" class="hidden border border-amber-300 rounded-2xl p-4 text-center text-xs font-semibold">
             <i class="fa-solid fa-hourglass-half text-amber-600 mr-1"></i>
             Yeroon caalbaasii xumurameera! Bu'aan madaallii eega jira.
         </div>
 
         <!-- Product & Auction Card -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/70 space-y-4">
+        <div class="hl-card rounded-2xl p-4 border space-y-4">
 
             <!-- Product Image Box -->
-            <div class="relative bg-white rounded-xl p-4 flex items-center justify-center border border-slate-100 min-h-[205px]">
-                <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1">
+            <div style="background-color: #ffffff; border-color: #f1f5f9;" class="relative rounded-xl p-4 flex items-center justify-center border min-h-[205px]">
+                <span id="cardLiveBadgeWrap" style="background-color: #dc2626; color: #ffffff;" class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1">
                     <i class="fa-solid fa-tower-broadcast text-[10px]"></i>
                     <span id="cardLiveBadge">Live</span>
                 </span>
-                <span class="absolute top-3 right-3 bg-white text-slate-400 text-[11px] font-medium px-2 py-0.5 rounded-md">
+                <span style="background-color: #ffffff; color: #64748b;" class="absolute top-3 right-3 text-[11px] font-medium px-2 py-0.5 rounded-md">
                     <i class="fa-regular fa-eye mr-1"></i> <span id="cardViewsCount">0</span>
                 </span>
 
                 <img id="customerItemImage" src="" alt="Product" class="hidden max-h-48 object-contain rounded-xl">
 
                 <div id="defaultPhoneIllustration" class="my-2 flex items-center space-x-3">
-                    <div class="w-20 h-40 bg-white border-2 border-slate-200 rounded-2xl p-2 flex flex-col justify-between">
+                    <div style="background-color: #ffffff; border-color: #e2e8f0;" class="w-20 h-40 border-2 rounded-2xl p-2 flex flex-col justify-between">
                         <div class="space-y-1.5 mt-1">
-                            <div class="w-3.5 h-10 bg-slate-100 rounded-full border border-slate-200 flex flex-col items-center justify-around py-1">
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            <div style="background-color: #f1f5f9; border-color: #cbd5e1;" class="w-3.5 h-10 rounded-full border flex flex-col items-center justify-around py-1">
+                                <span style="background-color: #334155;" class="w-2 h-2 rounded-full"></span>
+                                <span style="background-color: #334155;" class="w-2 h-2 rounded-full"></span>
+                                <span style="background-color: #334155;" class="w-2 h-2 rounded-full"></span>
                             </div>
                         </div>
-                        <span class="text-[9px] text-center text-slate-400 font-semibold">Back</span>
+                        <span class="hl-muted text-[9px] text-center font-semibold">Back</span>
                     </div>
                     <div class="w-20 h-40 bg-gradient-to-b from-sky-100 via-indigo-50 to-purple-100 border-2 border-slate-800 rounded-2xl p-1.5 flex flex-col items-center justify-center">
-                        <div class="w-2 h-2 rounded-full bg-slate-800 mb-2"></div>
+                        <div style="background-color: #1e293b;" class="w-2 h-2 rounded-full mb-2"></div>
                         <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-400/50 to-purple-400/50 blur-[1px]"></div>
-                        <span class="text-[9px] text-slate-500 font-semibold mt-4">5G</span>
+                        <span style="color: #475569;" class="text-[9px] font-semibold mt-4">5G</span>
                     </div>
                 </div>
             </div>
 
             <!-- Product Title -->
             <div>
-                <h2 id="itemTitleDisplay" class="text-xl font-bold text-slate-900">---</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Lowest Unique Bid • Gatii gadi aanaa kan namni biraa hin dhiyeessine</p>
+                <h2 id="itemTitleDisplay" style="color: #0f172a;" class="text-xl font-bold">---</h2>
+                <p class="hl-muted text-xs mt-0.5">Lowest Unique Bid • Gatii gadi aanaa kan namni biraa hin dhiyeessine</p>
             </div>
 
             <!-- Bid Service Fee & Auto Auction Code -->
             <div class="grid grid-cols-2 gap-3">
-                <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-3 flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                <div class="hl-soft rounded-xl p-3 border flex items-center space-x-2.5">
+                    <div style="background-color: #f0fdfa; color: #0d9488;" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-gavel text-sm"></i>
                     </div>
                     <div>
-                        <p class="text-[10px] font-medium text-slate-400">Bid Service Fee</p>
-                        <p class="text-sm font-extrabold text-teal-600"><span id="serviceFeeDisplay">0.00</span> Br</p>
+                        <p class="hl-muted text-[10px] font-medium">Bid Service Fee</p>
+                        <p style="color: #0d9488;" class="text-sm font-extrabold"><span id="serviceFeeDisplay">0.00</span> Br</p>
                     </div>
                 </div>
 
-                <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-3 flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+                <div class="hl-soft rounded-xl p-3 border flex items-center space-x-2.5">
+                    <div style="background-color: #fff7ed; color: #f97316;" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-tag text-sm"></i>
                     </div>
                     <div>
-                        <p class="text-[10px] font-medium text-slate-400">Auction Code</p>
-                        <p id="auctionCodeDisplay" class="text-sm font-extrabold text-slate-800">---</p>
+                        <p class="hl-muted text-[10px] font-medium">Auction Code</p>
+                        <p id="auctionCodeDisplay" style="color: #0f172a;" class="text-sm font-extrabold">---</p>
                     </div>
                 </div>
             </div>
 
             <!-- Countdown & Total Bids Row -->
             <div class="flex items-center justify-between pt-1 text-xs">
-                <div id="countdownTimer" class="font-semibold text-red-500 tracking-tight">
+                <div id="countdownTimer" style="color: #ef4444;" class="font-semibold tracking-tight">
                     00d : 00h : 00m : 00s
                 </div>
-                <div class="font-semibold text-emerald-500">
+                <div style="color: #10b981;" class="font-semibold">
                     <span id="totalBidsDisplay">0</span> bids
                 </div>
             </div>
@@ -182,7 +219,8 @@
             <!-- Submit Multiple Amount Toggle -->
             <div>
                 <button type="button" onclick="toggleMultipleMode()" id="multiModeBtn"
-                    class="w-full py-2.5 px-4 rounded-xl border border-[#bae6fd] bg-[#f0f9ff] hover:bg-[#e0f2fe] text-[#0284c7] font-bold text-xs flex items-center justify-center space-x-1.5 transition">
+                    style="background-color: #f0f9ff; color: #0284c7; border-color: #bae6fd;"
+                    class="w-full py-2.5 px-4 rounded-xl border hover:bg-[#e0f2fe] font-bold text-xs flex items-center justify-center space-x-1.5 transition">
                     <span>• SUBMIT MULTIPLE AMOUNT →</span>
                 </button>
             </div>
@@ -191,56 +229,57 @@
             <form id="bidForm" class="space-y-3 pt-1">
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Maqaa Guutuu</label>
+                        <label style="color: #334155;" class="block text-[11px] font-semibold mb-1">Maqaa Guutuu</label>
                         <input type="text" id="bidderName" required placeholder="Maqaa kee"
-                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#0ea5e9]">
+                            class="hl-input w-full border rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-[#0ea5e9]">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bilbila (Phone)</label>
+                        <label style="color: #334155;" class="block text-[11px] font-semibold mb-1">Bilbila (Phone)</label>
                         <input type="tel" id="bidderPhone" required placeholder="0911223344" pattern="[0-9]{10}"
-                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#0ea5e9]">
+                            class="hl-input w-full border rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-[#0ea5e9]">
                     </div>
                 </div>
 
                 <!-- Single Bid Amount Input -->
                 <div id="singleBidBox">
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gatii Dhiyeessitu (Bid Amount)</label>
+                    <label style="color: #334155;" class="block text-[11px] font-semibold mb-1">Gatii Dhiyeessitu (Bid Amount)</label>
                     <div class="flex items-center space-x-2">
                         <button type="button" onclick="stepBid(-1)"
-                            class="w-10 h-10 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-700 font-bold shrink-0">
+                            class="hl-input w-10 h-10 rounded-xl border hover:bg-slate-50 flex items-center justify-center font-bold shrink-0">
                             <i class="fa-solid fa-minus text-xs"></i>
                         </button>
                         <input type="number" id="bidAmount" min="1" step="1" oninput="updateTotalFee()" placeholder="Bid amount"
-                            class="w-full h-10 bg-white border border-slate-200 rounded-xl px-3.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#0ea5e9]">
+                            class="hl-input w-full h-10 border rounded-xl px-3.5 text-xs font-medium focus:outline-none focus:border-[#0ea5e9]">
                     </div>
                 </div>
 
                 <!-- Multiple Bid Amounts Box -->
-                <div id="multipleBidBox" class="hidden space-y-1.5 bg-[#f0f9ff] border border-[#bae6fd] rounded-xl p-3">
-                    <label class="block text-[11px] font-bold text-[#0369a1]">
+                <div id="multipleBidBox" style="background-color: #f0f9ff; border-color: #bae6fd;" class="hidden space-y-1.5 border rounded-xl p-3">
+                    <label style="color: #0369a1;" class="block text-[11px] font-bold">
                         Gatiiwwan Hedduu Galchi (Fkn: 2, 5, 9)
                     </label>
                     <input type="text" id="multipleBidAmounts" oninput="updateTotalFee()" placeholder="Fkn: 3, 7, 12"
-                        class="w-full bg-white border border-[#bae6fd] rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#0ea5e9]">
+                        class="hl-input w-full border rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:border-[#0ea5e9]">
                 </div>
 
                 <!-- Telebirr Payment Section -->
-                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3 space-y-2">
+                <div style="background-color: #ecfdf5; color: #064e3b; border-color: #a7f3d0;" class="border rounded-xl p-3 space-y-2">
                     <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-emerald-900"><i class="fa-solid fa-wallet mr-1"></i> Telebirr:</span>
-                        <span id="telebirrAccountDisplay" class="font-extrabold text-emerald-700">---</span>
+                        <span style="color: #064e3b;" class="font-bold"><i class="fa-solid fa-wallet mr-1"></i> Telebirr:</span>
+                        <span id="telebirrAccountDisplay" style="color: #047857;" class="font-extrabold">---</span>
                     </div>
-                    <p class="text-[11px] text-emerald-800">
+                    <p style="color: #065f46;" class="text-[11px]">
                         Waliigala Kaffaltii Tajaajilaa: <strong id="calculatedTotalFee" class="text-sm">0.00 Br</strong>
                     </p>
                     <div>
                         <input type="text" id="telebirrRef" required placeholder="Lakkoofsa Nagahee Telebirr (Ref ID) galchi..."
-                            class="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-emerald-500">
+                            class="hl-input w-full border rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500">
                     </div>
                 </div>
 
                 <button type="submit" id="submitBidBtn"
-                    class="w-full py-3 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ea580c] hover:from-[#d97706] hover:to-[#c2410c] text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition active:scale-95">
+                    style="background: linear-gradient(to right, #f59e0b, #ea580c); color: #ffffff;"
+                    class="w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center space-x-1.5 transition active:scale-95">
                     <i class="fa-solid fa-bolt"></i>
                     <span>Gatii & Nagahee Ergi (Submit Bid)</span>
                 </button>
@@ -251,14 +290,14 @@
         </div>
 
         <!-- Status Check by Phone -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
-            <h3 class="text-xs font-extrabold text-slate-800 mb-2">
+        <div class="hl-card rounded-2xl p-4 border">
+            <h3 style="color: #0f172a;" class="text-xs font-extrabold mb-2">
                 <i class="fa-solid fa-receipt text-[#0ea5e9] mr-1"></i> Haala Mirkaneessa Kaffaltii Kee Ilaali
             </h3>
             <div class="flex space-x-2">
                 <input type="tel" id="checkPhoneInput" placeholder="Lakkoofsa bilbila kee galchi..."
-                    class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0ea5e9]">
-                <button type="button" onclick="checkMyPaymentStatus()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                    class="hl-input w-full border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0ea5e9]">
+                <button type="button" onclick="checkMyPaymentStatus()" style="background-color: #0f172a; color: #ffffff;" class="text-xs font-bold px-4 py-2 rounded-xl">
                     Ilaali
                 </button>
             </div>
@@ -266,8 +305,8 @@
         </div>
 
         <!-- Dhuma Fuulaa: Terms and Conditions Will Apply -->
-        <footer class="pt-2 pb-4 text-center bg-white">
-            <button type="button" onclick="openTermsModal()" class="text-xs font-semibold text-slate-400 hover:text-slate-700 underline underline-offset-4 transition">
+        <footer style="background-color: #ffffff;" class="pt-2 pb-4 text-center">
+            <button type="button" onclick="openTermsModal()" class="hl-muted text-xs font-semibold hover:text-slate-800 underline underline-offset-4 transition">
                 Terms and Conditions Will Apply
             </button>
             <p id="termsAcceptedBadge" class="hidden text-[11px] font-semibold text-emerald-600 mt-1">
@@ -281,23 +320,23 @@
     <!-- TERMS AND CONDITIONS MODAL                 -->
     <!-- ========================================== -->
     <div id="termsModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3.5">
-        <div class="bg-white rounded-2xl w-full max-w-md max-h-[88vh] flex flex-col border border-slate-200 overflow-hidden">
-            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div class="hl-card rounded-2xl w-full max-w-md max-h-[88vh] flex flex-col border overflow-hidden">
+            <div style="background-color: #0f172a; color: #ffffff;" class="px-5 py-3.5 flex items-center justify-between shrink-0">
                 <h3 class="font-extrabold text-sm tracking-wide">TERMS AND CONDITIONS</h3>
                 <button type="button" onclick="closeTermsModal()" class="text-slate-300 hover:text-white text-base">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto text-xs text-slate-700 space-y-4 leading-relaxed bg-white">
+            <div class="hl-card p-5 overflow-y-auto text-xs space-y-4 leading-relaxed">
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">1. THE CONTRACT</h4>
+                    <h4 class="font-extrabold mb-1">1. THE CONTRACT</h4>
                     <p>These Terms and Conditions govern the use of the Lowest Unique Bid mobile application, website, and related auction services.</p>
                     <p class="mt-1">By registering, activating an account, purchasing bid credits, or participating in an auction, the User confirms that they have read, understood, and accepted these Terms and Conditions.</p>
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">2. DEFINITIONS</h4>
+                    <h4 class="font-extrabold mb-1">2. DEFINITIONS</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li><strong>Platform:</strong> The Lowest Unique Bid mobile application, website, and digital auction system.</li>
                         <li><strong>User/Bidder:</strong> A registered participant who submits bids.</li>
@@ -315,7 +354,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">3. ELIGIBILITY AND REGISTRATION</h4>
+                    <h4 class="font-extrabold mb-1">3. ELIGIBILITY AND REGISTRATION</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>Users must be at least 18 years old.</li>
                         <li>Each participant may register using only one account.</li>
@@ -327,7 +366,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">4. AUCTION RULES</h4>
+                    <h4 class="font-extrabold mb-1">4. AUCTION RULES</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>The platform operates using the Lowest Unique Bid auction model.</li>
                         <li>Participants submit monetary bids within the permitted auction range.</li>
@@ -342,7 +381,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">5. BID SERVICE FEES AND PAYMENTS</h4>
+                    <h4 class="font-extrabold mb-1">5. BID SERVICE FEES AND PAYMENTS</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>Users may be required to pay a Bid Service Fee before participating.</li>
                         <li>The Bid Service Fee must be clearly displayed before payment.</li>
@@ -356,7 +395,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">6. WINNER NOTIFICATION</h4>
+                    <h4 class="font-extrabold mb-1">6. WINNER NOTIFICATION</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>Winners will be notified through SMS, telephone, or the platform.</li>
                         <li>Winners must respond within the specified period.</li>
@@ -368,7 +407,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">7. PRIZE CLAIM AND DELIVERY</h4>
+                    <h4 class="font-extrabold mb-1">7. PRIZE CLAIM AND DELIVERY</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>Winners must complete the required verification process.</li>
                         <li>Prizes may be collected from designated locations or delivered where available.</li>
@@ -380,7 +419,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">8. RETURNS, REFUNDS AND WARRANTY</h4>
+                    <h4 class="font-extrabold mb-1">8. RETURNS, REFUNDS AND WARRANTY</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>Faulty products may be repaired, replaced, or refunded in accordance with applicable consumer protection laws.</li>
                         <li>Damage resulting from misuse or unauthorized modification may affect warranty rights.</li>
@@ -391,7 +430,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">9. FRAUD, MANIPULATION AND MISUSE</h4>
+                    <h4 class="font-extrabold mb-1">9. FRAUD, MANIPULATION AND MISUSE</h4>
                     <p class="mb-1">The following activities are prohibited:</p>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>Creating multiple accounts to manipulate auction results.</li>
@@ -406,7 +445,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">10. SYSTEM AUDIT AND TRANSPARENCY</h4>
+                    <h4 class="font-extrabold mb-1">10. SYSTEM AUDIT AND TRANSPARENCY</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>The Organizer may audit auction transactions and system records.</li>
                         <li>Bid records must be maintained securely.</li>
@@ -417,7 +456,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">11. LIMITATION OF LIABILITY</h4>
+                    <h4 class="font-extrabold mb-1">11. LIMITATION OF LIABILITY</h4>
                     <p class="mb-1">The platform shall not be responsible for interruptions caused by circumstances beyond its reasonable control, including:</p>
                     <ul class="list-disc pl-4 space-y-1">
                         <li>Internet connectivity failures.</li>
@@ -431,13 +470,13 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">12. FORCE MAJEURE</h4>
+                    <h4 class="font-extrabold mb-1">12. FORCE MAJEURE</h4>
                     <p>If an unforeseen event prevents the proper operation of an auction, the Organizer may temporarily suspend or postpone it.</p>
                     <p class="mt-1">Users must be informed of significant changes affecting their participation or payments.</p>
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">13. PRIVACY AND PERSONAL INFORMATION</h4>
+                    <h4 class="font-extrabold mb-1">13. PRIVACY AND PERSONAL INFORMATION</h4>
                     <ol class="list-decimal pl-4 space-y-1">
                         <li>User information will be collected only for legitimate operational purposes.</li>
                         <li>Personal information must be protected against unauthorized access.</li>
@@ -448,26 +487,26 @@
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">14. CHANGES TO THESE TERMS</h4>
+                    <h4 class="font-extrabold mb-1">14. CHANGES TO THESE TERMS</h4>
                     <p>The Organizer may update these Terms and Conditions when necessary.</p>
                     <p class="mt-1">Users must be informed of significant changes.</p>
                     <p class="mt-1">Continued use of the platform after an update constitutes acceptance only where permitted by applicable law.</p>
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">15. GOVERNING LAW</h4>
+                    <h4 class="font-extrabold mb-1">15. GOVERNING LAW</h4>
                     <p>These Terms and Conditions shall be governed by the laws of the Federal Democratic Republic of Ethiopia.</p>
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">16. DISPUTE RESOLUTION</h4>
+                    <h4 class="font-extrabold mb-1">16. DISPUTE RESOLUTION</h4>
                     <p>Users may submit complaints through the official customer support channel.</p>
                     <p class="mt-1">The Organizer shall review complaints fairly and provide a reasonable response.</p>
                     <p class="mt-1">Where a dispute cannot be resolved internally, the parties may pursue the appropriate legal remedies available under Ethiopian law.</p>
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">17. CONTACT AND CUSTOMER SUPPORT</h4>
+                    <h4 class="font-extrabold mb-1">17. CONTACT AND CUSTOMER SUPPORT</h4>
                     <p><strong>Platform:</strong> Lowest Unique Bid</p>
                     <p><strong>Official Support:</strong> [Insert Official Support Contact]</p>
                     <p><strong>Email:</strong> [Insert Official Email]</p>
@@ -478,7 +517,8 @@
 
                 <div class="pt-1 pb-2 text-center">
                     <button type="button" onclick="acceptTerms()"
-                        class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs tracking-wider shadow transition active:scale-95">
+                        style="background-color: #059669; color: #ffffff;"
+                        class="w-full py-3 rounded-xl font-extrabold text-xs tracking-wider shadow transition active:scale-95">
                         I AGREE
                     </button>
                 </div>
@@ -644,13 +684,13 @@
             const tabsEl = document.getElementById('customerItemTabs');
             tabsEl.innerHTML = items.map(it => {
                 const isSelected = it.id === activeItemId;
+                const btnStyle = isSelected
+                    ? 'background-color: #0ea5e9; color: #ffffff;'
+                    : 'background-color: #f1f5f9; color: #475569;';
                 return `
                     <button type="button" onclick="window.__selectItem('${it.id}')"
-                        class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${
-                            isSelected
-                                ? 'bg-[#0ea5e9] text-white'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }">
+                        style="${btnStyle}"
+                        class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition">
                         ${it.itemName} (#${it.auctionCode})
                     </button>
                 `;
@@ -758,9 +798,9 @@
             if (closedNow) {
                 bidForm.classList.add('opacity-50', 'pointer-events-none');
                 document.getElementById('headerLiveBadge').textContent = "Closed";
-                document.getElementById('headerLiveBadge').className = "bg-slate-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded";
+                document.getElementById('headerLiveBadge').style.backgroundColor = "#475569";
                 document.getElementById('cardLiveBadge').textContent = "Closed";
-                document.getElementById('cardLiveBadge').className = "bg-slate-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1";
+                document.getElementById('cardLiveBadgeWrap').style.backgroundColor = "#475569";
 
                 if (item.isWinnerPublished) {
                     publicWinnerBox.classList.remove('hidden');
@@ -783,9 +823,9 @@
                 waitingNotice.classList.add('hidden');
                 bidForm.classList.remove('opacity-50', 'pointer-events-none');
                 document.getElementById('headerLiveBadge').textContent = "Live";
-                document.getElementById('headerLiveBadge').className = "bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded";
+                document.getElementById('headerLiveBadge').style.backgroundColor = "#dc2626";
                 document.getElementById('cardLiveBadge').textContent = "Live";
-                document.getElementById('cardLiveBadge').className = "bg-red-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1";
+                document.getElementById('cardLiveBadgeWrap').style.backgroundColor = "#dc2626";
             }
 
             renderCountdownText();
@@ -811,7 +851,9 @@
             }
 
             if (!name || !phone || !refId || amounts.length === 0) {
-                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200";
+                alertBox.style.backgroundColor = "#fef2f2";
+                alertBox.style.color = "#dc2626";
+                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold border border-rose-200";
                 alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Maaloo odeeffannoo hundaa fi lakkoofsa nagahee Telebirr guuti!`;
                 alertBox.classList.remove('hidden');
                 return;
@@ -819,7 +861,9 @@
 
             const refAlreadyUsed = currentBids.some(b => String(b.refId || '').toUpperCase() === refId);
             if (refAlreadyUsed) {
-                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+                alertBox.style.backgroundColor = "#fffbeb";
+                alertBox.style.color = "#92400e";
+                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold border border-amber-200";
                 alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Nagaheen Telebirr (<b>${refId}</b>) duraan fayyadameera! Nagahee haaraa galchi.`;
                 alertBox.classList.remove('hidden');
                 return;
@@ -842,7 +886,9 @@
                     });
                 }
 
-                alertBox.className = "mt-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+                alertBox.style.backgroundColor = "#ecfdf5";
+                alertBox.style.color = "#065f46";
+                alertBox.className = "mt-3 p-3.5 rounded-xl text-xs font-medium border border-emerald-200";
                 alertBox.innerHTML = `
                     <div class="flex items-start space-x-2">
                         <i class="fa-solid fa-circle-check text-emerald-600 text-sm mt-0.5"></i>
@@ -858,7 +904,9 @@
                 document.getElementById('bidForm').reset();
                 window.updateTotalFee();
             } catch (err) {
-                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200";
+                alertBox.style.backgroundColor = "#fef2f2";
+                alertBox.style.color = "#dc2626";
+                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold border border-rose-200";
                 alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Dogoggora network/Firestore: ${err.message}`;
                 alertBox.classList.remove('hidden');
             } finally {
@@ -873,7 +921,7 @@
             const myBids = currentBids.filter(b => b.phone === phone);
 
             if (myBids.length === 0) {
-                resBox.innerHTML = `<p class="text-slate-500">Lakkoofsa bilbilaa kanaan (${item?.itemName || ''} irratti) gatiin galmaa'e hin argamne.</p>`;
+                resBox.innerHTML = `<p class="hl-muted">Lakkoofsa bilbilaa kanaan (${item?.itemName || ''} irratti) gatiin galmaa'e hin argamne.</p>`;
                 return;
             }
 
@@ -883,7 +931,7 @@
                     : b.status === 'rejected'
                     ? `<span class="text-rose-600 font-bold">❌ Kuffifameera</span>`
                     : `<span class="text-amber-600 font-bold">⏳ Eegaa Jira</span>`;
-                return `<div class="flex justify-between bg-slate-50 p-2 rounded-lg border border-slate-100">
+                return `<div class="hl-soft flex justify-between p-2 rounded-lg border">
                     <span>Gatii: <strong>${b.amount} Br</strong> (Ref: ${b.refId})</span>
                     ${st}
                 </div>`;
