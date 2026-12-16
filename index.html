@@ -22,7 +22,7 @@
                 </button>
                 <div class="select-none">
                     <div class="flex items-center space-x-1.5">
-                        <span class="font-extrabold text-sm text-slate-900">Home Fekiru</span>
+                        <span class="font-extrabold text-sm text-slate-900">Narobika</span>
                         <span id="headerLiveBadge" class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">Live</span>
                     </div>
                     <p class="text-[11px] text-slate-500"><span id="headerViewsCount">0</span> views • <span id="headerBidCount">0</span> bids</p>
@@ -35,10 +35,21 @@
         </div>
     </header>
 
+    <!-- Yeroo Admin Meeshaa Hin Daballe Mul'ata -->
+    <section id="emptyAuctionsView" class="hidden max-w-md mx-auto px-3.5 mt-8">
+        <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto text-lg">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h2 class="text-base font-extrabold text-slate-900">Yeroo ammaa meeshaan caalbaasii hin jiru</h2>
+            <p class="text-xs text-slate-500">Yeroo meeshaan haaraan gadhiifamu as irratti kallattiin ni mul'ata.</p>
+        </div>
+    </section>
+
     <!-- ========================================== -->
     <!-- FUULA MAAMILAA (CUSTOMER VIEW)             -->
     <!-- ========================================== -->
-    <main id="customerView" class="max-w-md mx-auto px-3.5 mt-4 space-y-4">
+    <main id="customerView" class="hidden max-w-md mx-auto px-3.5 mt-4 space-y-4">
 
         <!-- Featured Items Header + Arrow Navigation -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
@@ -61,6 +72,7 @@
                 </div>
             </div>
 
+            <!-- Meeshaalee Jiran Gidduutti Filachuuf -->
             <div id="customerItemTabs" class="flex items-center space-x-1.5 overflow-x-auto pb-1"></div>
         </div>
 
@@ -85,6 +97,7 @@
         <!-- Product & Auction Card -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
 
+            <!-- Product Image Box -->
             <div class="relative bg-slate-50 rounded-xl p-4 flex items-center justify-center border border-slate-100 min-h-[190px]">
                 <span class="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1 shadow-sm">
                     <i class="fa-solid fa-tower-broadcast text-[10px]"></i>
@@ -115,11 +128,13 @@
                 </div>
             </div>
 
+            <!-- Product Title -->
             <div>
-                <h2 id="itemTitleDisplay" class="text-lg font-extrabold text-slate-900">Samsung Galaxy A57 5G</h2>
+                <h2 id="itemTitleDisplay" class="text-lg font-extrabold text-slate-900">---</h2>
                 <p class="text-xs text-slate-500">Lowest Unique Bid • Gatii gadi aanaa kan namni biraa hin dhiyeessine</p>
             </div>
 
+            <!-- Bid Service Fee & Auto Auction Code -->
             <div class="grid grid-cols-2 gap-3">
                 <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center space-x-2.5">
                     <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -127,7 +142,7 @@
                     </div>
                     <div>
                         <p class="text-[10px] font-semibold text-slate-500 uppercase">Bid Service Fee</p>
-                        <p class="text-sm font-extrabold text-emerald-600"><span id="serviceFeeDisplay">75.00</span> Br</p>
+                        <p class="text-sm font-extrabold text-emerald-600"><span id="serviceFeeDisplay">0.00</span> Br</p>
                     </div>
                 </div>
 
@@ -142,6 +157,7 @@
                 </div>
             </div>
 
+            <!-- Countdown & Total Bids Row -->
             <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
                 <div id="countdownTimer" class="font-bold text-rose-500 tracking-tight">
                     00d : 00h : 00m : 00s
@@ -151,6 +167,7 @@
                 </div>
             </div>
 
+            <!-- Submit Multiple Amount Toggle -->
             <div>
                 <button type="button" onclick="toggleMultipleMode()" id="multiModeBtn"
                     class="w-full py-2.5 px-4 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100/70 text-sky-600 font-bold text-xs flex items-center justify-center space-x-1.5 transition">
@@ -158,6 +175,7 @@
                 </button>
             </div>
 
+            <!-- Bid & Payment Form -->
             <form id="bidForm" class="space-y-3 pt-1">
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
@@ -172,6 +190,7 @@
                     </div>
                 </div>
 
+                <!-- Single Bid Amount Input -->
                 <div id="singleBidBox">
                     <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gatii Dhiyeessitu (Bid Amount)</label>
                     <div class="flex items-center space-x-2">
@@ -184,6 +203,7 @@
                     </div>
                 </div>
 
+                <!-- Multiple Bid Amounts Box -->
                 <div id="multipleBidBox" class="hidden space-y-1.5 bg-sky-50/50 border border-sky-200 rounded-xl p-3">
                     <label class="block text-[11px] font-bold text-sky-800">
                         Gatiiwwan Hedduu Galchi (Fkn: 2, 5, 9)
@@ -192,13 +212,14 @@
                         class="w-full bg-white border border-sky-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500">
                 </div>
 
+                <!-- Telebirr Payment Section -->
                 <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
                     <div class="flex items-center justify-between text-xs">
                         <span class="font-bold text-emerald-900"><i class="fa-solid fa-wallet mr-1"></i> Telebirr:</span>
-                        <span id="telebirrAccountDisplay" class="font-black text-emerald-700">0911000000 (HowLow)</span>
+                        <span id="telebirrAccountDisplay" class="font-black text-emerald-700">---</span>
                     </div>
                     <p class="text-[11px] text-emerald-800">
-                        Waliigala Kaffaltii Tajaajilaa: <strong id="calculatedTotalFee" class="text-sm">75.00 Br</strong>
+                        Waliigala Kaffaltii Tajaajilaa: <strong id="calculatedTotalFee" class="text-sm">0.00 Br</strong>
                     </p>
                     <div>
                         <input type="text" id="telebirrRef" required placeholder="Lakkoofsa Nagahee Telebirr (Ref ID) galchi..."
@@ -213,6 +234,7 @@
                 </button>
             </form>
 
+            <!-- Ergaa Mirkaneessaa Qofa -->
             <div id="customerAlert" class="hidden mt-3 p-3.5 rounded-xl text-xs font-medium"></div>
         </div>
 
@@ -231,7 +253,7 @@
             <div id="myStatusResult" class="mt-2.5 space-y-1.5 text-xs"></div>
         </div>
 
-        <!-- Footer: Terms and Conditions Will Apply -->
+        <!-- Dhuma Fuulaa: Terms and Conditions Will Apply -->
         <footer class="pt-2 pb-4 text-center">
             <button type="button" onclick="openTermsModal()" class="text-xs font-bold text-slate-500 hover:text-indigo-600 underline underline-offset-4 transition">
                 Terms and Conditions Will Apply
@@ -261,6 +283,7 @@
                     <p>These Terms and Conditions govern the use of the Lowest Unique Bid mobile application, website, and related auction services.</p>
                     <p class="mt-1">By registering, activating an account, purchasing bid credits, or participating in an auction, the User confirms that they have read, understood, and accepted these Terms and Conditions.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">2. DEFINITIONS</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -278,6 +301,7 @@
                         <li><strong>Payment Provider:</strong> The authorized payment service provider used to process transactions.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">3. ELIGIBILITY AND REGISTRATION</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -289,6 +313,7 @@
                         <li>False information or identity misuse may result in account suspension.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">4. AUCTION RULES</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -303,6 +328,7 @@
                         <li>The Organizer may cancel or suspend an auction if a serious technical error or suspected manipulation occurs.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">5. BID SERVICE FEES AND PAYMENTS</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -316,6 +342,7 @@
                         <li>All payments must be processed through authorized payment channels.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">6. WINNER NOTIFICATION</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -327,6 +354,7 @@
                         <li>Verification may take up to 72 hours.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">7. PRIZE CLAIM AND DELIVERY</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -338,6 +366,7 @@
                         <li>The winner must pay only those additional charges that have been clearly disclosed.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">8. RETURNS, REFUNDS AND WARRANTY</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -348,6 +377,7 @@
                         <li>Nothing in this section removes any mandatory consumer rights under Ethiopian law.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">9. FRAUD, MANIPULATION AND MISUSE</h4>
                     <p class="mb-1">The following activities are prohibited:</p>
@@ -362,6 +392,7 @@
                     <p class="mt-1">The Organizer may investigate suspicious activities and suspend or disqualify accounts where sufficient grounds exist.</p>
                     <p class="mt-1">Any financial action must comply with applicable laws and payment provider requirements.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">10. SYSTEM AUDIT AND TRANSPARENCY</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -372,6 +403,7 @@
                         <li>Users may submit complaints concerning suspicious results.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">11. LIMITATION OF LIABILITY</h4>
                     <p class="mb-1">The platform shall not be responsible for interruptions caused by circumstances beyond its reasonable control, including:</p>
@@ -385,11 +417,13 @@
                     </ul>
                     <p class="mt-1">However, the Organizer remains responsible for obligations that cannot legally be excluded.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">12. FORCE MAJEURE</h4>
                     <p>If an unforeseen event prevents the proper operation of an auction, the Organizer may temporarily suspend or postpone it.</p>
                     <p class="mt-1">Users must be informed of significant changes affecting their participation or payments.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">13. PRIVACY AND PERSONAL INFORMATION</h4>
                     <ol class="list-decimal pl-4 space-y-1">
@@ -400,22 +434,26 @@
                         <li>Promotional use of a winner's name, photograph, or video requires appropriate consent.</li>
                     </ol>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">14. CHANGES TO THESE TERMS</h4>
                     <p>The Organizer may update these Terms and Conditions when necessary.</p>
                     <p class="mt-1">Users must be informed of significant changes.</p>
                     <p class="mt-1">Continued use of the platform after an update constitutes acceptance only where permitted by applicable law.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">15. GOVERNING LAW</h4>
                     <p>These Terms and Conditions shall be governed by the laws of the Federal Democratic Republic of Ethiopia.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">16. DISPUTE RESOLUTION</h4>
                     <p>Users may submit complaints through the official customer support channel.</p>
                     <p class="mt-1">The Organizer shall review complaints fairly and provide a reasonable response.</p>
                     <p class="mt-1">Where a dispute cannot be resolved internally, the parties may pursue the appropriate legal remedies available under Ethiopian law.</p>
                 </div>
+
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">17. CONTACT AND CUSTOMER SUPPORT</h4>
                     <p><strong>Platform:</strong> Lowest Unique Bid</p>
@@ -423,7 +461,9 @@
                     <p><strong>Email:</strong> [Insert Official Email]</p>
                     <p><strong>Website:</strong> [Insert Official Website]</p>
                 </div>
+
                 <hr class="border-slate-200 my-2">
+
                 <div class="pt-1 pb-2 text-center">
                     <button type="button" onclick="acceptTerms()"
                         class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs tracking-wider shadow transition active:scale-95">
@@ -437,10 +477,11 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
-            getFirestore, collection, doc, setDoc, updateDoc, addDoc,
+            getFirestore, collection, doc, updateDoc, addDoc,
             onSnapshot, increment, query, orderBy, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
         const firebaseConfig = {
             apiKey: "AIzaSyAtoerSWdtujL5IgujcqhLVOabUn8aAWCU",
             authDomain: "caarraa.firebaseapp.com",
@@ -461,28 +502,6 @@
         let currentBids = [];
         let unsubBids = null;
         let countedViewInSession = {};
-
-        function createAutoAuctionCode() {
-            return String(Math.floor(100 + Math.random() * 900));
-        }
-
-        function createDefaultItem(name = "Samsung Galaxy A57 5G", days = 13) {
-            const id = "item_default_1";
-            return {
-                id,
-                itemName: name,
-                itemImage: "",
-                serviceFee: 75.00,
-                auctionCode: createAutoAuctionCode(),
-                telebirrAccount: "0911000000 (HowLow)",
-                endTime: Date.now() + ((days * 86400) + (2 * 3600) + (13 * 60) + 45) * 1000,
-                frozenRemainingSeconds: null,
-                views: 0,
-                isClosed: false,
-                isWinnerPublished: false,
-                createdAt: Date.now()
-            };
-        }
 
         function getActiveItem() {
             return items.find(it => it.id === activeItemId) || items[0] || null;
@@ -545,6 +564,8 @@
             }
         }
 
+        window.__selectItem = (id) => selectItem(id, true);
+
         window.prevCustomerItem = function () {
             if (items.length === 0) return;
             const idx = items.findIndex(it => it.id === activeItemId);
@@ -559,27 +580,38 @@
             selectItem(items[nextIdx].id, true);
         };
 
-        window.openTermsModal = () => document.getElementById('termsModal').classList.remove('hidden');
-        window.closeTermsModal = () => document.getElementById('termsModal').classList.add('hidden');
+        // ============================================================
+        // TERMS AND CONDITIONS MODAL LOGIC
+        // ============================================================
+        window.openTermsModal = function () {
+            document.getElementById('termsModal').classList.remove('hidden');
+        };
+
+        window.closeTermsModal = function () {
+            document.getElementById('termsModal').classList.add('hidden');
+        };
+
         window.acceptTerms = function () {
             localStorage.setItem('howlow_terms_agreed', 'true');
             document.getElementById('termsAcceptedBadge').classList.remove('hidden');
-            closeTermsModal();
+            window.closeTermsModal();
         };
+
         if (localStorage.getItem('howlow_terms_agreed') === 'true') {
             document.getElementById('termsAcceptedBadge').classList.remove('hidden');
         }
 
+        // ============================================================
+        // COUNTDOWN TIMER
+        // ============================================================
         function renderCountdownText() {
             const timerEl = document.getElementById('countdownTimer');
             const item = getActiveItem();
             if (!item) return;
 
-            if (item.isWinnerPublished) {
-                if (typeof item.frozenRemainingSeconds === 'number') {
-                    timerEl.textContent = formatSecondsToTimer(item.frozenRemainingSeconds);
-                    return;
-                }
+            if (item.isWinnerPublished && typeof item.frozenRemainingSeconds === 'number') {
+                timerEl.textContent = formatSecondsToTimer(item.frozenRemainingSeconds);
+                return;
             }
 
             const diff = Math.max(0, Math.floor((Number(item.endTime || 0) - Date.now()) / 1000));
@@ -587,11 +619,15 @@
                 item.isClosed = true;
                 updateAuctionStateUI();
             }
+
             timerEl.textContent = formatSecondsToTimer(diff);
         }
 
         setInterval(renderCountdownText, 1000);
 
+        // ============================================================
+        // RENDER CUSTOMER UI
+        // ============================================================
         function renderCustomerItemTabs() {
             const tabsEl = document.getElementById('customerItemTabs');
             tabsEl.innerHTML = items.map(it => {
@@ -608,7 +644,6 @@
                 `;
             }).join('');
         }
-        window.__selectItem = (id) => selectItem(id, true);
 
         function applyConfigToUI() {
             const item = getActiveItem();
@@ -620,7 +655,7 @@
             document.getElementById('cardViewsCount').textContent = vText;
 
             document.getElementById('itemTitleDisplay').textContent = item.itemName;
-            document.getElementById('serviceFeeDisplay').textContent = Number(item.serviceFee || 75).toFixed(2);
+            document.getElementById('serviceFeeDisplay').textContent = Number(item.serviceFee || 0).toFixed(2);
             document.getElementById('auctionCodeDisplay').textContent = item.auctionCode;
             document.getElementById('telebirrAccountDisplay').textContent = item.telebirrAccount;
 
@@ -643,7 +678,7 @@
         window.stepBid = function (delta) {
             const input = document.getElementById('bidAmount');
             input.value = Math.max(1, (parseInt(input.value) || 0) + delta);
-            updateTotalFee();
+            window.updateTotalFee();
         };
 
         window.toggleMultipleMode = function () {
@@ -653,7 +688,7 @@
             document.getElementById('multiModeBtn').innerHTML = isMultipleMode
                 ? `<span>← SINGLE AMOUNT BID</span>`
                 : `<span>• SUBMIT MULTIPLE AMOUNT →</span>`;
-            updateTotalFee();
+            window.updateTotalFee();
         };
 
         window.updateTotalFee = function () {
@@ -664,14 +699,14 @@
                 const valid = raw.split(',').map(x => parseInt(x.trim())).filter(n => !isNaN(n) && n >= 1);
                 count = Math.max(1, valid.length);
             }
-            const fee = Number(item?.serviceFee) || 75;
+            const fee = Number(item?.serviceFee) || 0;
             document.getElementById('calculatedTotalFee').textContent = `${(count * fee).toFixed(2)} Br`;
         };
 
         window.resetCustomerForm = function () {
             document.getElementById('bidForm').reset();
             document.getElementById('customerAlert').classList.add('hidden');
-            updateTotalFee();
+            window.updateTotalFee();
         };
 
         function calculateWinner(bidsList = currentBids) {
@@ -809,7 +844,7 @@
                 `;
                 alertBox.classList.remove('hidden');
                 document.getElementById('bidForm').reset();
-                updateTotalFee();
+                window.updateTotalFee();
             } catch (err) {
                 alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200";
                 alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Dogoggora network/Firestore: ${err.message}`;
@@ -844,12 +879,16 @@
         };
 
         const auctionsQuery = query(collection(db, "auctions"), orderBy("createdAt", "asc"));
-        onSnapshot(auctionsQuery, async (snap) => {
+        onSnapshot(auctionsQuery, (snap) => {
             if (snap.empty) {
-                const def = createDefaultItem();
-                await setDoc(doc(db, "auctions", def.id), def);
+                items = [];
+                document.getElementById('customerView').classList.add('hidden');
+                document.getElementById('emptyAuctionsView').classList.remove('hidden');
                 return;
             }
+
+            document.getElementById('emptyAuctionsView').classList.add('hidden');
+            document.getElementById('customerView').classList.remove('hidden');
 
             items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             if (!activeItemId || !items.some(it => it.id === activeItemId)) {
