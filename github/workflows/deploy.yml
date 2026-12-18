@@ -1,0 +1,31 @@
+name: Deploy
+on: workflow_dispatch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      GCP_SA: ${{ secrets.GCP_SA }}
+      APP_SECRET: ${{ secrets.TELEBIRR_APP_SECRET }}
+      PRIV: ${{ secrets.TELEBIRR_PRIVATE_KEY }}
+      PUB: ${{ secrets.TELEBIRR_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deploy
+        run: |
+          mkdir -p app/public app/functions
+          cp firebase.json firestore.rules app/
+          cp index.js package.json app/functions/
+          cp index.html admin.html app/public/
+          cd app
+          printf '%s' "$GCP_SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          printf 'BASE_URL=https://developerportal.ethiotelebirr.et:38443/apiaccess/payment/gateway\nWEB_BASE=https://developerportal.ethiotelebirr.et:38443/payment/web/paygate?\nFABRIC_APP_ID=c4182ef8-9249-458a-985e-06d191f4d505\nMERCHANT_APP_ID=1750751628646401\nMERCH_CODE=587349\nNOTIFY_URL=https://europe-west1-caarraa.cloudfunctions.net/telebirrNotify\nSITE_URL=https://caarraa.web.app\n' > functions/.env
+          npm i -g firebase-tools
+          (cd functions && npm i)
+          printf '%s' "$APP_SECRET" | firebase functions:secrets:set TELEBIRR_APP_SECRET --project caarraa --force --data-file -
+          printf '%s' "$PRIV" | firebase functions:secrets:set TELEBIRR_PRIVATE_KEY --project caarraa --force --data-file -
+          printf '%s' "$PUB" | firebase functions:secrets:set TELEBIRR_PUBLIC_KEY --project caarraa --force --data-file -
+          firebase deploy --project caarraa
