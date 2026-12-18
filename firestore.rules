@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+
+    match /admins/{id} { allow read, write: if false; }   // Console irraa qofa
+    match /orders/{id} { allow read, write: if false; }   // Functions qofa
+
+    match /auctions/{a} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+        && request.resource.data.views == resource.data.views + 1);
+
+      match /bids/{b} {
+        allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+        allow update, delete: if isAdmin();
+        allow create: if false;   // Cloud Function qofa
+      }
+    }
+  }
+}
