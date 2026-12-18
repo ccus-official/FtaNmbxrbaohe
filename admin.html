@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="om"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narobika Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-10 text-xs">
+<div class="max-w-md mx-auto px-3.5 pt-4 space-y-4">
+
+<section id="login" class="bg-white rounded-2xl p-5 shadow-sm space-y-3">
+  <h1 class="text-base font-extrabold text-center">Seensa Admin</h1>
+  <form id="lf" class="space-y-2.5">
+    <input id="em" type="email" required placeholder="Email" class="w-full bg-slate-50 border rounded-xl px-3 py-2.5">
+    <input id="pw" type="password" required placeholder="Password" class="w-full bg-slate-50 border rounded-xl px-3 py-2.5">
+    <p id="le" class="text-rose-600 font-semibold"></p>
+    <button class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold">Seeni</button>
+  </form>
+</section>
+
+<div id="panel" class="space-y-4" hidden>
+  <div class="bg-slate-900 text-white rounded-2xl p-4 flex justify-between items-center">
+    <div><p class="text-[10px] uppercase font-bold text-amber-400">Admin</p><b id="who" class="text-sm"></b></div>
+    <button id="out" class="bg-rose-500 px-3 py-1.5 rounded-lg font-bold">Bahi</button></div>
+
+  <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
+    <div class="flex justify-between items-center"><b class="uppercase">Meeshaalee (<span id="cnt">0</span>)</b>
+      <button id="newBtn" class="bg-emerald-600 text-white font-extrabold px-3 py-1.5 rounded-xl">+ Haaraa</button></div>
+    <div id="list" class="space-y-1.5"></div></div>
+
+  <div class="bg-white border-2 border-emerald-500 rounded-2xl p-4 flex justify-between items-center">
+    <div><p class="text-[10px] font-extrabold uppercase text-emerald-600">Injifataa (approved qofa)</p>
+      <b id="wn" class="text-base">---</b><p id="wp" class="text-slate-600"></p></div>
+    <div class="text-right"><b id="wa" class="text-2xl text-emerald-600">---</b> Br</div></div>
+
+  <form id="sf" class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
+    <b id="mode" class="uppercase text-indigo-700">Edit</b>
+    <input id="iname" required placeholder="Maqaa meeshaa" class="w-full bg-slate-50 border rounded-xl px-3 py-2 font-semibold">
+    <div class="bg-slate-50 border rounded-xl p-2.5 space-y-1.5">
+      <input type="file" id="ifile" accept="image/*" class="w-full">
+      <img id="iprev" class="hidden h-24 w-full object-contain bg-white rounded-lg border" alt="">
+      <button type="button" id="iclear" class="text-rose-600 underline">Suuraa haqi</button></div>
+    <div class="grid grid-cols-2 gap-2">
+      <input id="ifee" type="number" step="0.01" min="1" required placeholder="Fee (Br)" class="bg-slate-50 border rounded-xl px-3 py-2 font-bold">
+      <div class="flex gap-1"><input id="icode" required placeholder="Code" class="w-full bg-slate-50 border rounded-xl px-3 py-2 font-bold">
+        <button type="button" id="igen" class="px-2 rounded-xl bg-indigo-50 text-indigo-600 font-bold">↻</button></div></div>
+    <div class="bg-slate-50 border rounded-xl p-2.5"><p class="font-bold mb-1">Yeroo (D : H : M : S) — jijjiirtee qofa kan haaromu</p>
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <input id="td" type="number" min="0" class="tf border rounded-lg py-1.5 text-center font-bold" placeholder="D">
+        <input id="th" type="number" min="0" class="tf border rounded-lg py-1.5 text-center font-bold" placeholder="H">
+        <input id="tm" type="number" min="0" class="tf border rounded-lg py-1.5 text-center font-bold" placeholder="M">
+        <input id="ts" type="number" min="0" class="tf border rounded-lg py-1.5 text-center font-bold" placeholder="S"></div></div>
+    <div class="flex gap-2"><button type="button" id="cancel" class="hidden w-1/3 bg-slate-200 font-extrabold py-2.5 rounded-xl">Haqi</button>
+      <button class="w-full bg-indigo-600 text-white font-extrabold py-2.5 rounded-xl">Save</button></div>
+  </form>
+
+  <div class="bg-white rounded-2xl p-4 shadow-sm grid grid-cols-2 gap-2">
+    <button id="pub" class="bg-emerald-600 text-white font-bold py-2.5 rounded-xl">🏆 Injifataa Labsi</button>
+    <button id="reset" class="bg-rose-50 border border-rose-200 text-rose-600 font-bold py-2.5 rounded-xl">Daataa Haqi</button></div>
+
+  <div class="bg-white rounded-2xl p-4 shadow-sm"><b>Gatiiwwan (<span id="bc">0</span>)</b><div id="bids" class="space-y-2 mt-2"></div></div>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAtoerSWdtujL5IgujcqhLVOabUn8aAWCU", authDomain: "caarraa.firebaseapp.com",
+  projectId: "caarraa", storageBucket: "caarraa.firebasestorage.app",
+  messagingSenderId: "810860847202", appId: "1:810860847202:web:9f6915f9f4d981ec72313b" });
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code = () => String(Math.floor(100 + Math.random() * 900));
+let items = [], aid = null, bids = [], ua = null, ub = null, watched = null, isNew = false, img = null, touched = false;
+const cur = () => items.find(i => i.id === aid) || null;
+
+$('lf').onsubmit = async e => { e.preventDefault(); $('le').textContent = '';
+  try { await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); } catch (x) { $('le').textContent = x.message; } };
+$('out').onclick = () => signOut(auth);
+onAuthStateChanged(auth, u => {
+  $('login').hidden = !!u; $('panel').hidden = !u; ua && ua(); ub && ub(); ua = ub = watched = null;
+  if (!u) return; $('who').textContent = u.email || '';
+  ua = onSnapshot(query(collection(db, 'auctions'), orderBy('createdAt', 'asc')), s => {
+    items = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!cur() && items.length) { aid = items[0].id; fill(); }
+    if (aid !== watched) watchBids(); renderList();
+  }, e => alert('Admin hin taane ykn rules: ' + e.message));
+});
+function watchBids() {
+  ub && ub(); watched = aid; if (!aid) return;
+  ub = onSnapshot(query(collection(db, 'auctions', aid, 'bids'), orderBy('createdAt', 'asc')), s => {
+    bids = s.docs.map(d => ({ id: d.id, ...d.data() })); renderBids();
+    const n = bids.filter(b => b.status === 'approved').length, i = cur();
+    if (i && (i.bidCount || 0) !== n) updateDoc(doc(db, 'auctions', aid), { bidCount: n }).catch(() => {});
+  });
+}
+function winnerOf() {
+  const ap = bids.filter(b => b.status === 'approved'), f = {};
+  ap.forEach(b => f[b.amount] = (f[b.amount] || 0) + 1);
+  const u = ap.filter(b => f[b.amount] === 1);
+  return { f, w: u.length ? u.reduce((m, b) => b.amount < m.amount ? b : m) : null };
+}
+function renderList() {
+  $('cnt').textContent = items.length;
+  $('list').innerHTML = items.map(i => `<div class="flex items-center justify-between p-2 rounded-xl border ${i.id === aid ? 'border-indigo-500 bg-indigo-50' : 'bg-slate-50'}">
+    <button data-sel="${esc(i.id)}" class="text-left flex-1"><b>${esc(i.itemName)}</b> <span class="text-indigo-600">#${esc(i.auctionCode)}</span><br><span class="text-slate-500">Views ${i.views || 0} • Bids ${i.bidCount || 0}</span></button>
+    <button data-del="${esc(i.id)}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-600">🗑</button></div>`).join('');
+}
+function renderBids() {
+  const { f, w } = winnerOf();
+  $('bc').textContent = bids.length;
+  $('wn').textContent = w ? w.name : 'Hanga ammaatti hin jiru'; $('wp').textContent = w ? 'Bilbila: ' + w.phone : ''; $('wa').textContent = w ? w.amount : '---';
+  const i = cur(); $('pub').textContent = i && i.isWinnerPublished ? 'Labsii Dhoksi' : '🏆 Injifataa Labsi';
+  const tag = b => b.status === 'approved' ? (w && b.id === w.id ? '🏆 Injifataa' : f[b.amount] === 1 ? '✅ Addaa' : `Irra deddeebi'ame (${f[b.amount]}x)`) : b.status === 'rejected' ? '❌ Rejected' : '⏳ Kaffaltii hin mirkanoofne';
+  $('bids').innerHTML = [...bids].reverse().map(b => `<div class="p-2.5 rounded-xl border ${w && b.id === w.id ? 'border-emerald-400 bg-emerald-50' : 'bg-slate-50'}">
+    <div class="flex justify-between"><div><b>${esc(b.name)}</b> (${esc(b.phone)})<br><span class="text-slate-500">Order: ${esc(b.refId)}</span></div>
+    <div class="text-right"><b class="text-amber-600 text-sm">${esc(b.amount)} Br</b><br>${tag(b)}</div></div>
+    <div class="flex gap-2 mt-1.5"><button data-st="approved" data-b="${esc(b.id)}" class="flex-1 bg-emerald-600 text-white font-bold py-1.5 rounded-lg">Mirkaneessi</button>
+    <button data-st="rejected" data-b="${esc(b.id)}" class="flex-1 bg-rose-500 text-white font-bold py-1.5 rounded-lg">Kuffisi</button></div></div>`).join('');
+}
+function fill() {
+  const i = cur(); if (!i) return; isNew = false; img = null; touched = false;
+  $('mode').textContent = 'Edit: ' + i.itemName; $('cancel').classList.add('hidden');
+  $('iname').value = i.itemName; $('ifee').value = i.serviceFee; $('icode').value = i.auctionCode;
+  $('iprev').classList.toggle('hidden', !i.itemImage); if (i.itemImage) $('iprev').src = i.itemImage;
+  const s = Math.max(0, Math.floor((i.endTime - Date.now()) / 1000));
+  $('td').value = Math.floor(s / 86400); $('th').value = Math.floor(s % 86400 / 3600); $('tm').value = Math.floor(s % 3600 / 60); $('ts').value = s % 60;
+}
+document.querySelectorAll('.tf').forEach(x => x.oninput = () => touched = true);
+$('newBtn').onclick = () => { isNew = true; img = null; touched = true; $('mode').textContent = 'Meeshaa Haaraa'; $('cancel').classList.remove('hidden');
+  $('iname').value = ''; $('ifee').value = '75'; $('icode').value = code(); $('iprev').classList.add('hidden');
+  $('td').value = 7; $('th').value = $('tm').value = $('ts').value = 0; };
+$('cancel').onclick = fill; $('igen').onclick = () => $('icode').value = code();
+$('iclear').onclick = () => { img = ''; $('iprev').classList.add('hidden'); $('ifile').value = ''; };
+$('ifile').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), k = Math.min(1, 600 / im.width);
+    c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    img = c.toDataURL('image/jpeg', .72); $('iprev').src = img; $('iprev').classList.remove('hidden'); }; im.src = r.result; }; r.readAsDataURL(f); };
+
+$('sf').onsubmit = async e => { e.preventDefault();
+  const secs = (+$('td').value || 0) * 86400 + (+$('th').value || 0) * 3600 + (+$('tm').value || 0) * 60 + (+$('ts').value || 0);
+  const base = { itemName: $('iname').value.trim(), serviceFee: parseFloat($('ifee').value) || 75, auctionCode: $('icode').value.trim() || code() };
+  try {
+    if (isNew) { const id = 'item_' + Date.now();
+      await setDoc(doc(db, 'auctions', id), { ...base, itemImage: img || '', endTime: Date.now() + secs * 1000, views: 0, bidCount: 0, winner: null,
+        isClosed: secs <= 0, isWinnerPublished: false, createdAt: Date.now() });
+      aid = id; isNew = false; watchBids(); alert('✅ Dabalameera'); return; }
+    const p = { ...base }; if (img !== null) p.itemImage = img;
+    if (touched) Object.assign(p, { endTime: Date.now() + secs * 1000, isClosed: secs <= 0, isWinnerPublished: false, winner: null });
+    await updateDoc(doc(db, 'auctions', aid), p); touched = false; img = null; alert('✅ Ol-kaa\'ameera');
+  } catch (x) { alert('⚠️ ' + x.message); } };
+
+$('list').onclick = async e => {
+  const s = e.target.closest('[data-sel]'), d = e.target.closest('[data-del]');
+  if (s) { aid = s.dataset.sel; fill(); watchBids(); renderList(); }
+  if (d) { const i = items.find(x => x.id === d.dataset.del);
+    if (i && confirm(`"${i.itemName}" haquu?`)) { await deleteDoc(doc(db, 'auctions', i.id)); if (aid === i.id) { aid = items.find(x => x.id !== i.id)?.id || null; fill(); watchBids(); } } }
+};
+$('bids').onclick = async e => { const b = e.target.closest('[data-st]'); if (!b) return;
+  await updateDoc(doc(db, 'auctions', aid, 'bids', b.dataset.b), { status: b.dataset.st }); };
+$('pub').onclick = async () => { const i = cur(); if (!i) return;
+  if (i.isWinnerPublished) return updateDoc(doc(db, 'auctions', aid), { isWinnerPublished: false, winner: null });
+  if (!confirm('Injifataa ifatti labsuu?')) return;
+  const { w } = winnerOf(), ph = w ? w.phone.slice(0, 4) + '****' + w.phone.slice(-2) : '';
+  await updateDoc(doc(db, 'auctions', aid), { isWinnerPublished: true, isClosed: true, winner: w ? { name: w.name, phone: ph, amount: w.amount } : null }); };
+$('reset').onclick = async () => { const i = cur(); if (!i || !confirm('Daataa bid hunda haqee code haaraa uumuu?')) return;
+  const s = await getDocs(collection(db, 'auctions', aid, 'bids'));
+  for (let k = 0; k < s.docs.length; k += 400) { const wb = writeBatch(db); s.docs.slice(k, k + 400).forEach(d => wb.delete(d.ref)); await wb.commit(); }
+  await updateDoc(doc(db, 'auctions', aid), { views: 0, bidCount: 0, winner: null, isClosed: false, isWinnerPublished: false, auctionCode: code() }); };
+</script>
+</body></html>

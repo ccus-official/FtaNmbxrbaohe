@@ -1,913 +1,153 @@
 <!DOCTYPE html>
-<html lang="om">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Narobika Caalbaasii Gatii Gadi Aanaa Addaa</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #f4f6f9; }
-    </style>
+<html lang="om"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Narobika</title>
+<script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="text-slate-800 min-h-screen pb-12">
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-10">
+<header class="bg-white border-b sticky top-0 z-40"><div class="max-w-md mx-auto px-4 py-3 flex justify-between items-center">
+  <div><b class="text-sm">Narobika</b> <span id="badge" class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">Live</span>
+  <p class="text-[11px] text-slate-500"><span id="hv">0</span> views • <span id="hb">0</span> bids</p></div>
+</div></header>
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <button type="button" onclick="resetCustomerForm()" class="text-slate-600 hover:text-slate-900">
-                    <i class="fa-solid fa-arrow-left text-base"></i>
-                </button>
-                <div class="select-none">
-                    <div class="flex items-center space-x-1.5">
-                        <span class="font-extrabold text-sm text-slate-900">Narobika</span>
-                        <span id="headerLiveBadge" class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">Live</span>
-                    </div>
-                    <p class="text-[11px] text-slate-500"><span id="headerViewsCount">0</span> views • <span id="headerBidCount">0</span> bids</p>
-                </div>
-            </div>
+<div id="empty" class="max-w-md mx-auto px-4 mt-8 text-center text-sm text-slate-500">Eegaa jira...</div>
 
-            <button type="button" onclick="resetCustomerForm()" class="text-slate-400 hover:text-slate-700 p-1">
-                <i class="fa-solid fa-rotate-right text-sm"></i>
-            </button>
-        </div>
-    </header>
+<main id="app" class="max-w-md mx-auto px-3.5 mt-4 space-y-4" hidden>
+  <div class="bg-white rounded-2xl p-3 shadow-sm"><div id="tabs" class="flex gap-1.5 overflow-x-auto"></div></div>
 
-    <!-- Yeroo Admin Meeshaa Hin Daballe Mul'ata -->
-    <section id="emptyAuctionsView" class="hidden max-w-md mx-auto px-3.5 mt-8">
-        <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto text-lg">
-                <i class="fa-solid fa-box-open"></i>
-            </div>
-            <h2 class="text-base font-extrabold text-slate-900">Yeroo ammaa meeshaan caalbaasii hin jiru</h2>
-            <p class="text-xs text-slate-500">Yeroo meeshaan haaraan gadhiifamu as irratti kallattiin ni mul'ata.</p>
-        </div>
-    </section>
+  <div id="win" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 text-center">
+    <p class="text-[11px] font-extrabold uppercase text-amber-700">Caalbaasiin Xumurameera! 🏆</p>
+    <p id="wname" class="text-xl font-black mt-1">---</p><p id="wphone" class="text-xs text-slate-600"></p>
+    <p class="mt-1 text-xs font-bold text-emerald-700">Gatii: <span id="wamt"></span></p>
+  </div>
+  <div id="wait" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 text-center text-xs font-semibold text-amber-900">⏳ Yeroon xumurameera. Bu'aan madaallii eega jira.</div>
 
-    <!-- ========================================== -->
-    <!-- FUULA MAAMILAA (CUSTOMER VIEW)             -->
-    <!-- ========================================== -->
-    <main id="customerView" class="hidden max-w-md mx-auto px-3.5 mt-4 space-y-4">
-
-        <!-- Featured Items Header + Arrow Navigation -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h1 class="text-lg font-extrabold text-slate-900">Featured Items</h1>
-                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-  Bid and win great deals. Our auction process is simple, efficient, and transparent.
-                    </p>
-                </div>
-                <div class="flex items-center space-x-1.5 shrink-0 ml-2">
-                    <button type="button" onclick="prevCustomerItem()"
-                        class="w-7 h-7 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition">
-                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                    </button>
-                    <button type="button" onclick="nextCustomerItem()"
-                        class="w-7 h-7 rounded-full bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shadow transition">
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Meeshaalee Jiran Gidduutti Filachuuf -->
-            <div id="customerItemTabs" class="flex items-center space-x-1.5 overflow-x-auto pb-1"></div>
-        </div>
-
-        <!-- Injifataa Ifatti Yeroo Labsamu Qofa Mul'ata -->
-        <div id="publicWinnerAnnouncement" class="hidden bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-400 rounded-2xl p-4 text-center shadow">
-            <i class="fa-solid fa-crown text-2xl text-amber-500 mb-1"></i>
-            <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-700">Caalbaasiin Xumurameera!</p>
-            <h3 class="text-sm font-bold text-slate-800 mt-0.5">Injifataa Badhaasa Meeshaa:</h3>
-            <p id="publicWinnerName" class="text-xl font-black text-slate-900 mt-1">---</p>
-            <p id="publicWinnerPhone" class="text-xs text-slate-600">---</p>
-            <div class="mt-2 inline-block bg-white px-3 py-1 rounded-full border border-amber-300 text-xs font-bold text-emerald-700">
-                Gatii Injifataa: <span id="publicWinningAmount">---</span>
-            </div>
-        </div>
-
-        <!-- Yeroo Caalbaasiin Xumurame Garuu Admin Hin Labsin -->
-        <div id="waitingAdminNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-center text-xs text-amber-900 font-semibold">
-            <i class="fa-solid fa-hourglass-half text-amber-600 mr-1"></i>
-            Yeroon caalbaasii xumurameera! Bu'aan madaallii eega jira.
-        </div>
-
-        <!-- Product & Auction Card -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
-
-            <!-- Product Image Box -->
-            <div class="relative bg-slate-50 rounded-xl p-4 flex items-center justify-center border border-slate-100 min-h-[190px]">
-                <span class="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1 shadow-sm">
-                    <i class="fa-solid fa-tower-broadcast text-[10px]"></i>
-                    <span id="cardLiveBadge">Live</span>
-                </span>
-                <span class="absolute top-3 right-3 bg-white/90 text-slate-600 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-slate-200">
-                    <i class="fa-regular fa-eye mr-1"></i> <span id="cardViewsCount">0</span>
-                </span>
-
-                <img id="customerItemImage" src="" alt="Product" class="hidden max-h-48 object-contain rounded-xl shadow-sm">
-
-                <div id="defaultPhoneIllustration" class="my-2 flex items-center space-x-3">
-                    <div class="w-20 h-40 bg-white border-2 border-slate-300 rounded-2xl shadow-md p-2 flex flex-col justify-between">
-                        <div class="space-y-1.5 mt-1">
-                            <div class="w-3.5 h-10 bg-slate-200 rounded-full border border-slate-300 flex flex-col items-center justify-around py-1">
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-                            </div>
-                        </div>
-                        <span class="text-[9px] text-center text-slate-400 font-semibold">Back</span>
-                    </div>
-                    <div class="w-20 h-40 bg-gradient-to-b from-sky-100 via-indigo-50 to-purple-100 border-2 border-slate-800 rounded-2xl shadow-lg p-1.5 flex flex-col items-center justify-center">
-                        <div class="w-2 h-2 rounded-full bg-slate-800 mb-2"></div>
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-400/50 to-purple-400/50 blur-[1px]"></div>
-                        <span class="text-[9px] text-slate-500 font-semibold mt-4">5G</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product Title -->
-            <div>
-                <h2 id="itemTitleDisplay" class="text-lg font-extrabold text-slate-900">---</h2>
-                <p class="text-xs text-slate-500">Lowest Unique Bid • Gatii gadi aanaa kan namni biraa hin dhiyeessine</p>
-            </div>
-
-            <!-- Bid Service Fee & Auto Auction Code -->
-            <div class="grid grid-cols-2 gap-3">
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center space-x-2.5">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-gavel text-sm"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-semibold text-slate-500 uppercase">Bid Service Fee</p>
-                        <p class="text-sm font-extrabold text-emerald-600"><span id="serviceFeeDisplay">0.00</span> Br</p>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center space-x-2.5">
-                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-tag text-sm"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-semibold text-slate-500 uppercase">Auction Code</p>
-                        <p id="auctionCodeDisplay" class="text-sm font-extrabold text-slate-900">---</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Countdown & Total Bids Row -->
-            <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
-                <div id="countdownTimer" class="font-bold text-rose-500 tracking-tight">
-                    00d : 00h : 00m : 00s
-                </div>
-                <div class="font-bold text-emerald-600">
-                    <span id="totalBidsDisplay">0</span> bids
-                </div>
-            </div>
-
-            <!-- Submit Multiple Amount Toggle -->
-            <div>
-                <button type="button" onclick="toggleMultipleMode()" id="multiModeBtn"
-                    class="w-full py-2.5 px-4 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100/70 text-sky-600 font-bold text-xs flex items-center justify-center space-x-1.5 transition">
-                    <span>• SUBMIT MULTIPLE AMOUNT →</span>
-                </button>
-            </div>
-
-            <!-- Bid & Payment Form -->
-            <form id="bidForm" class="space-y-3 pt-1">
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Maqaa Guutuu</label>
-                        <input type="text" id="bidderName" required placeholder="Maqaa kee"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bilbila (Phone)</label>
-                        <input type="tel" id="bidderPhone" required placeholder="0911223344" pattern="[0-9]{10}"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500">
-                    </div>
-                </div>
-
-                <!-- Single Bid Amount Input -->
-                <div id="singleBidBox">
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gatii Dhiyeessitu (Bid Amount)</label>
-                    <div class="flex items-center space-x-2">
-                        <button type="button" onclick="stepBid(-1)"
-                            class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 font-bold shrink-0">
-                            <i class="fa-solid fa-minus text-xs"></i>
-                        </button>
-                        <input type="number" id="bidAmount" min="1" step="1" oninput="updateTotalFee()" placeholder="Fkn: 5"
-                            class="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-sky-500">
-                    </div>
-                </div>
-
-                <!-- Multiple Bid Amounts Box -->
-                <div id="multipleBidBox" class="hidden space-y-1.5 bg-sky-50/50 border border-sky-200 rounded-xl p-3">
-                    <label class="block text-[11px] font-bold text-sky-800">
-                        Gatiiwwan Hedduu Galchi (Fkn: 2, 5, 9)
-                    </label>
-                    <input type="text" id="multipleBidAmounts" oninput="updateTotalFee()" placeholder="Fkn: 3, 7, 12"
-                        class="w-full bg-white border border-sky-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500">
-                </div>
-
-                <!-- Telebirr Payment Section -->
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-emerald-900"><i class="fa-solid fa-wallet mr-1"></i> Telebirr:</span>
-                        <span id="telebirrAccountDisplay" class="font-black text-emerald-700">---</span>
-                    </div>
-                    <p class="text-[11px] text-emerald-800">
-                        Waliigala Kaffaltii Tajaajilaa: <strong id="calculatedTotalFee" class="text-sm">0.00 Br</strong>
-                    </p>
-                    <div>
-                        <input type="text" id="telebirrRef" required placeholder="Lakkoofsa Nagahee Telebirr (Ref ID) galchi..."
-                            class="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-emerald-500">
-                    </div>
-                </div>
-
-                <button type="submit" id="submitBidBtn"
-                    class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-xs shadow-md flex items-center justify-center space-x-1.5 transition active:scale-95">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Gatii & Nagahee Ergi (Submit Bid)</span>
-                </button>
-            </form>
-
-            <!-- Ergaa Mirkaneessaa Qofa -->
-            <div id="customerAlert" class="hidden mt-3 p-3.5 rounded-xl text-xs font-medium"></div>
-        </div>
-
-        <!-- Status Check by Phone -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-            <h3 class="text-xs font-extrabold text-slate-800 mb-2">
-                <i class="fa-solid fa-receipt text-sky-500 mr-1"></i> Haala Mirkaneessa Kaffaltii Kee Ilaali
-            </h3>
-            <div class="flex space-x-2">
-                <input type="tel" id="checkPhoneInput" placeholder="Lakkoofsa bilbila kee galchi..."
-                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-sky-500">
-                <button type="button" onclick="checkMyPaymentStatus()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">
-                    Ilaali
-                </button>
-            </div>
-            <div id="myStatusResult" class="mt-2.5 space-y-1.5 text-xs"></div>
-        </div>
-
-        <!-- Dhuma Fuulaa: Terms and Conditions Will Apply -->
-        <footer class="pt-2 pb-4 text-center">
-            <button type="button" onclick="openTermsModal()" class="text-xs font-bold text-slate-500 hover:text-indigo-600 underline underline-offset-4 transition">
-                Terms and Conditions Will Apply
-            </button>
-            <p id="termsAcceptedBadge" class="hidden text-[11px] font-semibold text-emerald-600 mt-1">
-                <i class="fa-solid fa-circle-check mr-1"></i> Terms and Conditions Accepted
-            </p>
-        </footer>
-
-    </main>
-
-    <!-- ========================================== -->
-    <!-- TERMS AND CONDITIONS MODAL                 -->
-    <!-- ========================================== -->
-    <div id="termsModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3.5">
-        <div class="bg-white rounded-2xl w-full max-w-md max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between shrink-0">
-                <h3 class="font-extrabold text-sm tracking-wide">TERMS AND CONDITIONS</h3>
-                <button type="button" onclick="closeTermsModal()" class="text-slate-300 hover:text-white text-base">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="p-5 overflow-y-auto text-xs text-slate-700 space-y-4 leading-relaxed">
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">1. THE CONTRACT</h4>
-                    <p>These Terms and Conditions govern the use of the Lowest Unique Bid mobile application, website, and related auction services.</p>
-                    <p class="mt-1">By registering, activating an account, purchasing bid credits, or participating in an auction, the User confirms that they have read, understood, and accepted these Terms and Conditions.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">2. DEFINITIONS</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li><strong>Platform:</strong> The Lowest Unique Bid mobile application, website, and digital auction system.</li>
-                        <li><strong>User/Bidder:</strong> A registered participant who submits bids.</li>
-                        <li><strong>Bid Amount:</strong> The monetary amount submitted by a participant.</li>
-                        <li><strong>Unique Bid:</strong> A bid amount submitted by only one participant.</li>
-                        <li><strong>Non-Unique Bid:</strong> An amount submitted by two or more participants in the same auction.</li>
-                        <li><strong>Lowest Unique Bid:</strong> The lowest amount submitted by exactly one participant.</li>
-                        <li><strong>Winning Bid:</strong> The lowest valid unique bid determined at the end of an auction.</li>
-                        <li><strong>Auction:</strong> A competition conducted under the Lowest Unique Bid system.</li>
-                        <li><strong>Prize:</strong> The product, service, or other reward offered in an auction.</li>
-                        <li><strong>Bid Service Fee:</strong> The fee paid to participate in an auction or submit a bid.</li>
-                        <li><strong>Organizer:</strong> The individual or legally registered organization responsible for operating the auction.</li>
-                        <li><strong>Payment Provider:</strong> The authorized payment service provider used to process transactions.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">3. ELIGIBILITY AND REGISTRATION</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>Users must be at least 18 years old.</li>
-                        <li>Each participant may register using only one account.</li>
-                        <li>Users must provide accurate and valid personal information.</li>
-                        <li>Users must provide valid identification when required.</li>
-                        <li>The Organizer reserves the right to verify user information.</li>
-                        <li>False information or identity misuse may result in account suspension.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">4. AUCTION RULES</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>The platform operates using the Lowest Unique Bid auction model.</li>
-                        <li>Participants submit monetary bids within the permitted auction range.</li>
-                        <li>A bid is considered unique only when exactly one participant submits that amount.</li>
-                        <li>If two or more participants submit the same amount, that amount becomes non-unique.</li>
-                        <li>The winner is the participant who submits the lowest valid unique bid.</li>
-                        <li>The auction system automatically calculates the result after the auction closes.</li>
-                        <li>All valid bids must be recorded by the platform.</li>
-                        <li>The Organizer must provide a transparent method for determining auction results.</li>
-                        <li>The Organizer may cancel or suspend an auction if a serious technical error or suspected manipulation occurs.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">5. BID SERVICE FEES AND PAYMENTS</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>Users may be required to pay a Bid Service Fee before participating.</li>
-                        <li>The Bid Service Fee must be clearly displayed before payment.</li>
-                        <li>Bid Service Fees are non-refundable once a valid bid service has been provided, except where applicable law requires otherwise.</li>
-                        <li>Users are responsible for ensuring that their payments are successfully completed.</li>
-                        <li>The platform must provide transaction confirmation.</li>
-                        <li>The winning participant must pay the winning bid amount according to the published auction conditions.</li>
-                        <li>Any additional taxes or government charges must be disclosed clearly before the winner completes the prize claim.</li>
-                        <li>All payments must be processed through authorized payment channels.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">6. WINNER NOTIFICATION</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>Winners will be notified through SMS, telephone, or the platform.</li>
-                        <li>Winners must respond within the specified period.</li>
-                        <li>Winners must confirm their personal details within 14 days of notification.</li>
-                        <li>Failure to respond within the required period may result in forfeiture of the prize, subject to applicable law.</li>
-                        <li>The Organizer will contact verified winners within three days after the results are confirmed.</li>
-                        <li>Verification may take up to 72 hours.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">7. PRIZE CLAIM AND DELIVERY</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>Winners must complete the required verification process.</li>
-                        <li>Prizes may be collected from designated locations or delivered where available.</li>
-                        <li>Delivery arrangements must be communicated to the winner.</li>
-                        <li>Damaged or defective items must be reported immediately.</li>
-                        <li>Dispatch will normally take place within three days after the required payment and verification are completed.</li>
-                        <li>The winner must pay only those additional charges that have been clearly disclosed.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">8. RETURNS, REFUNDS AND WARRANTY</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>Faulty products may be repaired, replaced, or refunded in accordance with applicable consumer protection laws.</li>
-                        <li>Damage resulting from misuse or unauthorized modification may affect warranty rights.</li>
-                        <li>Manufacturer warranties apply where available.</li>
-                        <li>Electronic devices should be backed up before being returned.</li>
-                        <li>Nothing in this section removes any mandatory consumer rights under Ethiopian law.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">9. FRAUD, MANIPULATION AND MISUSE</h4>
-                    <p class="mb-1">The following activities are prohibited:</p>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>Creating multiple accounts to manipulate auction results.</li>
-                        <li>Using automated systems or unauthorized methods to interfere with bidding.</li>
-                        <li>Coordinating with other participants to manipulate bid amounts.</li>
-                        <li>Deliberately eliminating low unique bids to obtain an unfair advantage.</li>
-                        <li>Providing false identity or payment information.</li>
-                        <li>Attempting to access or modify the auction system without authorization.</li>
-                    </ol>
-                    <p class="mt-1">The Organizer may investigate suspicious activities and suspend or disqualify accounts where sufficient grounds exist.</p>
-                    <p class="mt-1">Any financial action must comply with applicable laws and payment provider requirements.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">10. SYSTEM AUDIT AND TRANSPARENCY</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>The Organizer may audit auction transactions and system records.</li>
-                        <li>Bid records must be maintained securely.</li>
-                        <li>Auction results must be determined using the published rules.</li>
-                        <li>The Organizer must take reasonable measures to prevent unauthorized changes.</li>
-                        <li>Users may submit complaints concerning suspicious results.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">11. LIMITATION OF LIABILITY</h4>
-                    <p class="mb-1">The platform shall not be responsible for interruptions caused by circumstances beyond its reasonable control, including:</p>
-                    <ul class="list-disc pl-4 space-y-1">
-                        <li>Internet connectivity failures.</li>
-                        <li>Mobile network interruptions.</li>
-                        <li>Payment service interruptions.</li>
-                        <li>Natural disasters.</li>
-                        <li>Government restrictions.</li>
-                        <li>Other unforeseen technical circumstances.</li>
-                    </ul>
-                    <p class="mt-1">However, the Organizer remains responsible for obligations that cannot legally be excluded.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">12. FORCE MAJEURE</h4>
-                    <p>If an unforeseen event prevents the proper operation of an auction, the Organizer may temporarily suspend or postpone it.</p>
-                    <p class="mt-1">Users must be informed of significant changes affecting their participation or payments.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">13. PRIVACY AND PERSONAL INFORMATION</h4>
-                    <ol class="list-decimal pl-4 space-y-1">
-                        <li>User information will be collected only for legitimate operational purposes.</li>
-                        <li>Personal information must be protected against unauthorized access.</li>
-                        <li>User information will not be shared with unauthorized third parties.</li>
-                        <li>Information may be shared with authorized payment providers where necessary to process transactions.</li>
-                        <li>Promotional use of a winner's name, photograph, or video requires appropriate consent.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">14. CHANGES TO THESE TERMS</h4>
-                    <p>The Organizer may update these Terms and Conditions when necessary.</p>
-                    <p class="mt-1">Users must be informed of significant changes.</p>
-                    <p class="mt-1">Continued use of the platform after an update constitutes acceptance only where permitted by applicable law.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">15. GOVERNING LAW</h4>
-                    <p>These Terms and Conditions shall be governed by the laws of the Federal Democratic Republic of Ethiopia.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">16. DISPUTE RESOLUTION</h4>
-                    <p>Users may submit complaints through the official customer support channel.</p>
-                    <p class="mt-1">The Organizer shall review complaints fairly and provide a reasonable response.</p>
-                    <p class="mt-1">Where a dispute cannot be resolved internally, the parties may pursue the appropriate legal remedies available under Ethiopian law.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">17. CONTACT AND CUSTOMER SUPPORT</h4>
-                    <p><strong>Platform:</strong> Lowest Unique Bid</p>
-                    <p><strong>Official Support:</strong> [Insert Official Support Contact]</p>
-                    <p><strong>Email:</strong> [Insert Official Email]</p>
-                    <p><strong>Website:</strong> [Insert Official Website]</p>
-                </div>
-
-                <hr class="border-slate-200 my-2">
-
-                <div class="pt-1 pb-2 text-center">
-                    <button type="button" onclick="acceptTerms()"
-                        class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs tracking-wider shadow transition active:scale-95">
-                        I AGREE
-                    </button>
-                </div>
-            </div>
-        </div>
+  <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+    <div class="bg-slate-50 rounded-xl p-3 flex justify-center min-h-[140px] items-center">
+      <img id="img" class="hidden max-h-44 object-contain rounded-lg" alt=""><span id="noimg" class="text-5xl">🎁</span></div>
+    <div><h2 id="title" class="text-lg font-extrabold"></h2><p class="text-xs text-slate-500">Lowest Unique Bid • Gatii gadi aanaa kan namni biraa hin dhiyeessine</p></div>
+    <div class="grid grid-cols-2 gap-2 text-center">
+      <div class="bg-slate-50 rounded-xl p-2"><p class="text-[10px] font-bold text-slate-500">BID FEE</p><p class="font-extrabold text-emerald-600"><span id="fee"></span> Br</p></div>
+      <div class="bg-slate-50 rounded-xl p-2"><p class="text-[10px] font-bold text-slate-500">CODE</p><p id="code" class="font-extrabold"></p></div>
     </div>
+    <div class="flex justify-between text-xs font-bold border-t pt-2"><span id="timer" class="text-rose-500"></span><span class="text-emerald-600"><span id="tb">0</span> bids</span></div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-        import {
-            getFirestore, collection, doc, updateDoc, addDoc,
-            onSnapshot, increment, query, orderBy, serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    <form id="form" class="space-y-2.5">
+      <div class="grid grid-cols-2 gap-2">
+        <input id="name" required maxlength="60" placeholder="Maqaa guutuu" class="bg-slate-50 border rounded-xl px-3 py-2.5 text-xs">
+        <input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="0911223344" class="bg-slate-50 border rounded-xl px-3 py-2.5 text-xs">
+      </div>
+      <input id="amt" inputmode="numeric" placeholder="Gatii (Fkn: 5)" class="w-full bg-slate-50 border rounded-xl px-3 py-2.5 text-sm font-bold">
+      <button type="button" id="multi" class="w-full py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 text-xs font-bold">• GATII HEDDUU (2, 5, 9) →</button>
+      <p class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">Waliigala kaffaltii: <b id="total">0.00 Br</b> (Telebirr tiin kaffalta)</p>
+      <button id="pay" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-xs disabled:opacity-50">⚡ Telebirr'n Kaffaali & Gatii Ergi</button>
+    </form>
+    <div id="msg" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+  </div>
 
-        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-        const firebaseConfig = {
-            apiKey: "AIzaSyAtoerSWdtujL5IgujcqhLVOabUn8aAWCU",
-            authDomain: "caarraa.firebaseapp.com",
-            databaseURL: "https://caarraa-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "caarraa",
-            storageBucket: "caarraa.firebasestorage.app",
-            messagingSenderId: "810860847202",
-            appId: "1:810860847202:web:9f6915f9f4d981ec72313b",
-            measurementId: "G-FJFT6H7011"
-        };
+  <div class="bg-white rounded-2xl p-4 shadow-sm"><h3 class="text-xs font-extrabold mb-2">🧾 Gatiiwwan Kee</h3><div id="mine" class="space-y-1.5 text-xs"></div></div>
+  <div class="text-center"><button id="tcBtn" class="text-xs font-bold text-slate-500 underline">Terms and Conditions Will Apply</button></div>
+</main>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+<div id="tc" class="hidden fixed inset-0 bg-black/70 z-50 p-4 items-center justify-center">
+  <div class="bg-white rounded-2xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 text-xs space-y-2">
+    <h3 class="font-extrabold text-sm">TERMS AND CONDITIONS</h3>
+    <p>1. Umurii 18+ ta'uu qaba; account tokko qofa.</p>
+    <p>2. Injifataan inni gatii gadi aanaa kan namni tokko qofti dhiyeesse (lowest unique bid).</p>
+    <p>3. Bid Service Fee ifatti agarsiifama; bid tokko erga galmaa'ee booda deebi'ee hin kaffalamu (seera biraan alatti).</p>
+    <p>4. Bid kaffaltii Telebirr mirkanaa'e qofa caalbaasii keessatti ni lakkaa'ama.</p>
+    <p>5. Injifataan guyyaa 14 keessatti odeeffannoo isaa mirkaneessuu qaba; Organizer sa'aatii 72 keessatti mirkaneessa.</p>
+    <p>6. Account baay'ee, bot, fi walitti-tumsa gatii sobuu dhorkaadha.</p>
+    <p>7. Odeeffannoon dhuunfaa tajaajila qofaaf fayyadama; Telebirr waliin qofa ni qoodama.</p>
+    <p>8. Seerri Ityoophiyaa ni hojjeta. Gaaffii: [Support contact guuti].</p>
+    <button id="tcClose" class="w-full mt-2 py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold">I AGREE</button>
+  </div>
+</div>
 
-        let isMultipleMode = false;
-        let items = [];
-        let activeItemId = localStorage.getItem('howlow_active_item_id') || null;
-        let currentBids = [];
-        let unsubBids = null;
-        let countedViewInSession = {};
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, updateDoc, onSnapshot, increment, query, orderBy, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
-        function getActiveItem() {
-            return items.find(it => it.id === activeItemId) || items[0] || null;
-        }
+const app = initializeApp({
+  apiKey: "AIzaSyAtoerSWdtujL5IgujcqhLVOabUn8aAWCU", authDomain: "caarraa.firebaseapp.com",
+  projectId: "caarraa", storageBucket: "caarraa.firebasestorage.app",
+  messagingSenderId: "810860847202", appId: "1:810860847202:web:9f6915f9f4d981ec72313b" });
+const auth = getAuth(app), db = getFirestore(app), fns = getFunctions(app, 'europe-west1');
+try { await signInAnonymously(auth); } catch (e) {
+  const m = document.getElementById('empty'); m.hidden = false;
+  m.textContent = 'Dogoggora seensaa: ' + e.code + ' (Firebase Authentication → Anonymous ON godhi)'; throw e; }
 
-        function formatViews(v) {
-            const num = Number(v) || 0;
-            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-            return String(num);
-        }
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items = [], aid = null, mine = [], unsub = null, multi = false, seen = {};
+try { aid = localStorage.getItem('aid'); } catch {}
+const cur = () => items.find(i => i.id === aid) || items[0] || null;
+const amounts = () => (multi ? $('amt').value.split(',') : [$('amt').value]).map(x => parseInt(x.trim())).filter(n => n >= 1);
+const pad = n => String(n).padStart(2, '0');
+const fmt = s => `${pad(Math.floor(s/86400))}d : ${pad(Math.floor(s%86400/3600))}h : ${pad(Math.floor(s%3600/60))}m : ${pad(s%60)}s`;
+const closed = i => i.isClosed || i.isWinnerPublished || Date.now() >= i.endTime;
+function msg(t, k) {
+  const m = $('msg'); m.textContent = t; m.classList.remove('hidden');
+  m.className = 'p-3 rounded-xl text-xs font-semibold ' + ({ok:'bg-emerald-50 text-emerald-800 border border-emerald-200', err:'bg-rose-50 text-rose-700 border border-rose-200'}[k] || 'bg-sky-50 text-sky-800 border border-sky-200');
+}
+function watch() {
+  unsub && unsub(); const i = cur(); if (!i) return;
+  unsub = onSnapshot(query(collection(db, 'auctions', i.id, 'bids'), where('userId', '==', auth.currentUser.uid)),
+    s => { mine = s.docs.map(d => d.data()).sort((a, b) => a.createdAt - b.createdAt); render(); });
+}
+function pick(id) {
+  aid = id; try { localStorage.setItem('aid', id); } catch {}
+  mine = []; watch(); render();
+  if (!seen[id]) { seen[id] = 1; updateDoc(doc(db, 'auctions', id), { views: increment(1) }).catch(() => {}); }
+}
+function render() {
+  const i = cur(); $('empty').textContent = 'Yeroo ammaa meeshaan caalbaasii hin jiru.'; $('empty').hidden = !!i; $('app').hidden = !i; if (!i) return; aid = i.id;
+  $('tabs').innerHTML = items.map(x => `<button data-id="${esc(x.id)}" class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap ${x.id === aid ? 'bg-sky-600 text-white' : 'bg-slate-200'}">${esc(x.itemName)} #${esc(x.auctionCode)}</button>`).join('');
+  $('title').textContent = i.itemName; $('fee').textContent = Number(i.serviceFee).toFixed(2); $('code').textContent = i.auctionCode;
+  $('hv').textContent = i.views || 0; $('hb').textContent = $('tb').textContent = i.bidCount || 0;
+  const has = i.itemImage && i.itemImage.startsWith('data:image/');
+  $('img').classList.toggle('hidden', !has); $('noimg').classList.toggle('hidden', !!has); if (has) $('img').src = i.itemImage;
+  const c = closed(i);
+  $('form').classList.toggle('opacity-50', c); $('form').classList.toggle('pointer-events-none', c);
+  $('badge').textContent = c ? 'Closed' : 'Live'; $('badge').className = 'text-white text-[10px] font-bold px-1.5 py-0.5 rounded ' + (c ? 'bg-slate-600' : 'bg-rose-500');
+  $('win').classList.toggle('hidden', !i.isWinnerPublished); $('wait').classList.toggle('hidden', !(c && !i.isWinnerPublished));
+  if (i.isWinnerPublished) { const w = i.winner; $('wname').textContent = w ? w.name : 'Injifataan hin argamne';
+    $('wphone').textContent = w ? 'Bilbila: ' + w.phone : ''; $('wamt').textContent = w ? w.amount + ' Br' : '---'; }
+  const st = { approved: '✅ Mirkanaa\'eera', unpaid: '⏳ Kaffaltii eegaa jira', rejected: '❌ Kuffifameera' };
+  $('mine').innerHTML = mine.length ? mine.map(b => `<div class="flex justify-between bg-slate-50 p-2 rounded-lg"><b>${esc(b.amount)} Br</b><span>${st[b.status] || ''}</span></div>`).join('') : '<p class="text-slate-500">Gatiin hin jiru.</p>';
+  total(); tick();
+}
+function total() { const i = cur(); $('total').textContent = ((i ? Number(i.serviceFee) : 0) * Math.max(1, amounts().length)).toFixed(2) + ' Br'; }
+function tick() { const i = cur(); if (!i) return; const s = Math.max(0, Math.floor((i.endTime - Date.now()) / 1000));
+  $('timer').textContent = i.isWinnerPublished ? fmt(0) : fmt(s); if (s === 0 && !i._c) { i._c = 1; render(); } }
+setInterval(tick, 1000);
 
-        function formatSecondsToTimer(totalSec) {
-            const safeSec = Math.max(0, Math.floor(Number(totalSec) || 0));
-            const d = Math.floor(safeSec / 86400);
-            const h = Math.floor((safeSec % 86400) / 3600);
-            const m = Math.floor((safeSec % 3600) / 60);
-            const s = safeSec % 60;
-            const pad = n => String(n).padStart(2, '0');
-            return `${pad(d)}d : ${pad(h)}h : ${pad(m)}m : ${pad(s)}s`;
-        }
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.id); };
+$('amt').oninput = total;
+$('multi').onclick = () => { multi = !multi; $('amt').placeholder = multi ? 'Fkn: 3, 7, 12' : 'Gatii (Fkn: 5)'; $('amt').inputMode = multi ? 'text' : 'numeric';
+  $('multi').textContent = multi ? '← GATII TOKKO' : '• GATII HEDDUU (2, 5, 9) →'; total(); };
+$('tcBtn').onclick = () => { $('tc').classList.replace('hidden', 'flex'); };
+$('tcClose').onclick = () => { $('tc').classList.replace('flex', 'hidden'); };
 
-        async function recordViewOnce(item) {
-            if (!item || countedViewInSession[item.id]) return;
-            countedViewInSession[item.id] = true;
-            try {
-                await updateDoc(doc(db, "auctions", item.id), {
-                    views: increment(1)
-                });
-            } catch (err) {
-                console.error("View update error:", err);
-            }
-        }
+$('form').onsubmit = async e => {
+  e.preventDefault(); const i = cur(), a = amounts(), btn = $('pay');
+  if (!i || closed(i) || !a.length) return msg('Gatii sirrii galchi.', 'err');
+  btn.disabled = true; msg('Order qopheessaa jira...');
+  try {
+    const inApp = !!window.consumerapp;
+    const r = (await httpsCallable(fns, 'createOrder')({ auctionId: i.id, name: $('name').value.trim(), phone: $('phone').value.trim(), amounts: a, inApp })).data;
+    if (inApp) {
+      window.handlePayResult = () => msg("Kaffaltiin erga mirkanaa'ee booda gatiin kee ni galmaa'a.", 'ok');
+      window.consumerapp.evaluate(JSON.stringify({ functionCall: { name: 'js_fun_start_pay', params: { rawRequest: r.rawRequest, functionCallBackName: 'handlePayResult' } } }));
+    } else location.href = r.checkoutUrl;
+  } catch (err) { msg(err.message || 'Dogoggora', 'err'); } finally { btn.disabled = false; }
+};
 
-        function subscribeToItemBids(itemId) {
-            if (unsubBids) {
-                unsubBids();
-                unsubBids = null;
-            }
-            if (!itemId) return;
-
-            const q = query(collection(db, "auctions", itemId, "bids"), orderBy("createdAt", "asc"));
-            unsubBids = onSnapshot(q, (snap) => {
-                currentBids = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                updateAuctionStateUI();
-            }, (err) => {
-                console.error("Bids listener error:", err);
-            });
-        }
-
-        function selectItem(id, shouldCountView = true) {
-            if (!items.some(it => it.id === id)) return;
-            activeItemId = id;
-            localStorage.setItem('howlow_active_item_id', activeItemId);
-            subscribeToItemBids(activeItemId);
-            applyConfigToUI();
-            const item = getActiveItem();
-            if (shouldCountView && item) {
-                recordViewOnce(item);
-            }
-        }
-
-        window.__selectItem = (id) => selectItem(id, true);
-
-        window.prevCustomerItem = function () {
-            if (items.length === 0) return;
-            const idx = items.findIndex(it => it.id === activeItemId);
-            const prevIdx = (idx - 1 + items.length) % items.length;
-            selectItem(items[prevIdx].id, true);
-        };
-
-        window.nextCustomerItem = function () {
-            if (items.length === 0) return;
-            const idx = items.findIndex(it => it.id === activeItemId);
-            const nextIdx = (idx + 1) % items.length;
-            selectItem(items[nextIdx].id, true);
-        };
-
-        // ============================================================
-        // TERMS AND CONDITIONS MODAL LOGIC
-        // ============================================================
-        window.openTermsModal = function () {
-            document.getElementById('termsModal').classList.remove('hidden');
-        };
-
-        window.closeTermsModal = function () {
-            document.getElementById('termsModal').classList.add('hidden');
-        };
-
-        window.acceptTerms = function () {
-            localStorage.setItem('howlow_terms_agreed', 'true');
-            document.getElementById('termsAcceptedBadge').classList.remove('hidden');
-            window.closeTermsModal();
-        };
-
-        if (localStorage.getItem('howlow_terms_agreed') === 'true') {
-            document.getElementById('termsAcceptedBadge').classList.remove('hidden');
-        }
-
-        // ============================================================
-        // COUNTDOWN TIMER
-        // ============================================================
-        function renderCountdownText() {
-            const timerEl = document.getElementById('countdownTimer');
-            const item = getActiveItem();
-            if (!item) return;
-
-            if (item.isWinnerPublished && typeof item.frozenRemainingSeconds === 'number') {
-                timerEl.textContent = formatSecondsToTimer(item.frozenRemainingSeconds);
-                return;
-            }
-
-            const diff = Math.max(0, Math.floor((Number(item.endTime || 0) - Date.now()) / 1000));
-            if (diff === 0 && !item.isClosed && !item.isWinnerPublished) {
-                item.isClosed = true;
-                updateAuctionStateUI();
-            }
-
-            timerEl.textContent = formatSecondsToTimer(diff);
-        }
-
-        setInterval(renderCountdownText, 1000);
-
-        // ============================================================
-        // RENDER CUSTOMER UI
-        // ============================================================
-        function renderCustomerItemTabs() {
-            const tabsEl = document.getElementById('customerItemTabs');
-            tabsEl.innerHTML = items.map(it => {
-                const isSelected = it.id === activeItemId;
-                return `
-                    <button type="button" onclick="window.__selectItem('${it.id}')"
-                        class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${
-                            isSelected
-                                ? 'bg-sky-600 text-white shadow-sm'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }">
-                        ${it.itemName} (#${it.auctionCode})
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function applyConfigToUI() {
-            const item = getActiveItem();
-            if (!item) return;
-
-            renderCustomerItemTabs();
-            const vText = formatViews(item.views);
-            document.getElementById('headerViewsCount').textContent = vText;
-            document.getElementById('cardViewsCount').textContent = vText;
-
-            document.getElementById('itemTitleDisplay').textContent = item.itemName;
-            document.getElementById('serviceFeeDisplay').textContent = Number(item.serviceFee || 0).toFixed(2);
-            document.getElementById('auctionCodeDisplay').textContent = item.auctionCode;
-            document.getElementById('telebirrAccountDisplay').textContent = item.telebirrAccount;
-
-            const imgEl = document.getElementById('customerItemImage');
-            const defaultIllus = document.getElementById('defaultPhoneIllustration');
-            if (item.itemImage && item.itemImage.length > 10) {
-                imgEl.src = item.itemImage;
-                imgEl.classList.remove('hidden');
-                defaultIllus.classList.add('hidden');
-            } else {
-                imgEl.classList.add('hidden');
-                defaultIllus.classList.remove('hidden');
-            }
-
-            renderCountdownText();
-            updateTotalFee();
-            updateAuctionStateUI();
-        }
-
-        window.stepBid = function (delta) {
-            const input = document.getElementById('bidAmount');
-            input.value = Math.max(1, (parseInt(input.value) || 0) + delta);
-            window.updateTotalFee();
-        };
-
-        window.toggleMultipleMode = function () {
-            isMultipleMode = !isMultipleMode;
-            document.getElementById('singleBidBox').classList.toggle('hidden', isMultipleMode);
-            document.getElementById('multipleBidBox').classList.toggle('hidden', !isMultipleMode);
-            document.getElementById('multiModeBtn').innerHTML = isMultipleMode
-                ? `<span>← SINGLE AMOUNT BID</span>`
-                : `<span>• SUBMIT MULTIPLE AMOUNT →</span>`;
-            window.updateTotalFee();
-        };
-
-        window.updateTotalFee = function () {
-            const item = getActiveItem();
-            let count = 1;
-            if (isMultipleMode) {
-                const raw = document.getElementById('multipleBidAmounts').value;
-                const valid = raw.split(',').map(x => parseInt(x.trim())).filter(n => !isNaN(n) && n >= 1);
-                count = Math.max(1, valid.length);
-            }
-            const fee = Number(item?.serviceFee) || 0;
-            document.getElementById('calculatedTotalFee').textContent = `${(count * fee).toFixed(2)} Br`;
-        };
-
-        window.resetCustomerForm = function () {
-            document.getElementById('bidForm').reset();
-            document.getElementById('customerAlert').classList.add('hidden');
-            window.updateTotalFee();
-        };
-
-        function calculateWinner(bidsList = currentBids) {
-            const approvedBids = bidsList.filter(b => b.status === 'approved');
-            const freq = {};
-            approvedBids.forEach(b => {
-                freq[b.amount] = (freq[b.amount] || 0) + 1;
-            });
-
-            const uniqueBids = approvedBids.filter(b => freq[b.amount] === 1);
-            let winner = null;
-            if (uniqueBids.length > 0) {
-                winner = uniqueBids.reduce((min, b) => b.amount < min.amount ? b : min, uniqueBids[0]);
-            }
-            return { freq, winner };
-        }
-
-        function maskPhone(phone) {
-            return phone.length < 7 ? phone : phone.slice(0, 4) + '****' + phone.slice(-2);
-        }
-
-        function updateAuctionStateUI() {
-            const item = getActiveItem();
-            if (!item) return;
-
-            const approvedCount = currentBids.filter(b => b.status === 'approved').length;
-            document.getElementById('totalBidsDisplay').textContent = approvedCount;
-            document.getElementById('headerBidCount').textContent = approvedCount;
-
-            const publicWinnerBox = document.getElementById('publicWinnerAnnouncement');
-            const waitingNotice = document.getElementById('waitingAdminNotice');
-            const bidForm = document.getElementById('bidForm');
-            const { winner } = calculateWinner(currentBids);
-
-            const closedNow = item.isClosed || item.isWinnerPublished;
-
-            if (closedNow) {
-                bidForm.classList.add('opacity-50', 'pointer-events-none');
-                document.getElementById('headerLiveBadge').textContent = "Closed";
-                document.getElementById('headerLiveBadge').className = "bg-slate-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded";
-                document.getElementById('cardLiveBadge').textContent = "Closed";
-                document.getElementById('cardLiveBadge').className = "bg-slate-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1";
-
-                if (item.isWinnerPublished) {
-                    publicWinnerBox.classList.remove('hidden');
-                    waitingNotice.classList.add('hidden');
-                    if (winner) {
-                        document.getElementById('publicWinnerName').textContent = winner.name;
-                        document.getElementById('publicWinnerPhone').textContent = `Bilbila: ${maskPhone(winner.phone)}`;
-                        document.getElementById('publicWinningAmount').textContent = `${winner.amount} Br`;
-                    } else {
-                        document.getElementById('publicWinnerName').textContent = "Injifataan hin argamne";
-                        document.getElementById('publicWinnerPhone').textContent = "---";
-                        document.getElementById('publicWinningAmount').textContent = "---";
-                    }
-                } else {
-                    publicWinnerBox.classList.add('hidden');
-                    waitingNotice.classList.remove('hidden');
-                }
-            } else {
-                publicWinnerBox.classList.add('hidden');
-                waitingNotice.classList.add('hidden');
-                bidForm.classList.remove('opacity-50', 'pointer-events-none');
-                document.getElementById('headerLiveBadge').textContent = "Live";
-                document.getElementById('headerLiveBadge').className = "bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded";
-                document.getElementById('cardLiveBadge').textContent = "Live";
-                document.getElementById('cardLiveBadge').className = "bg-rose-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md flex items-center space-x-1";
-            }
-
-            renderCountdownText();
-        }
-
-        document.getElementById('bidForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const item = getActiveItem();
-            if (!item || item.isClosed || item.isWinnerPublished) return;
-
-            const name = document.getElementById('bidderName').value.trim();
-            const phone = document.getElementById('bidderPhone').value.trim();
-            const refId = document.getElementById('telebirrRef').value.trim().toUpperCase();
-            const alertBox = document.getElementById('customerAlert');
-
-            let amounts = [];
-            if (isMultipleMode) {
-                amounts = document.getElementById('multipleBidAmounts').value
-                    .split(',').map(x => parseInt(x.trim())).filter(n => !isNaN(n) && n >= 1);
-            } else {
-                const v = parseInt(document.getElementById('bidAmount').value);
-                if (!isNaN(v) && v >= 1) amounts = [v];
-            }
-
-            if (!name || !phone || !refId || amounts.length === 0) {
-                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200";
-                alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Maaloo odeeffannoo hundaa fi lakkoofsa nagahee Telebirr guuti!`;
-                alertBox.classList.remove('hidden');
-                return;
-            }
-
-            const refAlreadyUsed = currentBids.some(b => String(b.refId || '').toUpperCase() === refId);
-            if (refAlreadyUsed) {
-                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
-                alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Nagaheen Telebirr (<b>${refId}</b>) duraan fayyadameera! Nagahee haaraa galchi.`;
-                alertBox.classList.remove('hidden');
-                return;
-            }
-
-            const submitBtn = document.getElementById('submitBidBtn');
-            submitBtn.disabled = true;
-
-            try {
-                const bidsCol = collection(db, "auctions", item.id, "bids");
-                for (let i = 0; i < amounts.length; i++) {
-                    await addDoc(bidsCol, {
-                        name,
-                        phone,
-                        amount: amounts[i],
-                        refId,
-                        status: 'pending',
-                        createdAt: Date.now() + i,
-                        serverTs: serverTimestamp()
-                    });
-                }
-
-                alertBox.className = "mt-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
-                alertBox.innerHTML = `
-                    <div class="flex items-start space-x-2">
-                        <i class="fa-solid fa-circle-check text-emerald-600 text-sm mt-0.5"></i>
-                        <div>
-                            <p class="font-extrabold text-emerald-900">Gatiin kee milkaa'inaan ergameera!</p>
-                            <p class="mt-0.5 text-emerald-700">
-                                Meeshaa: <b>${item.itemName}</b> • Kaffaltiin Telebirr (Ref: <b>${refId}</b>) akkuma mirkanaa'een caalbaasii keessatti ni hammatama.
-                            </p>
-                        </div>
-                    </div>
-                `;
-                alertBox.classList.remove('hidden');
-                document.getElementById('bidForm').reset();
-                window.updateTotalFee();
-            } catch (err) {
-                alertBox.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200";
-                alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Dogoggora network/Firestore: ${err.message}`;
-                alertBox.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-            }
-        });
-
-        window.checkMyPaymentStatus = function () {
-            const phone = document.getElementById('checkPhoneInput').value.trim();
-            const resBox = document.getElementById('myStatusResult');
-            const item = getActiveItem();
-            const myBids = currentBids.filter(b => b.phone === phone);
-
-            if (myBids.length === 0) {
-                resBox.innerHTML = `<p class="text-slate-500">Lakkoofsa bilbilaa kanaan (${item?.itemName || ''} irratti) gatiin galmaa'e hin argamne.</p>`;
-                return;
-            }
-
-            resBox.innerHTML = myBids.map(b => {
-                let st = b.status === 'approved'
-                    ? `<span class="text-emerald-600 font-bold">✅ Mirkanaa'eera</span>`
-                    : b.status === 'rejected'
-                    ? `<span class="text-rose-600 font-bold">❌ Kuffifameera</span>`
-                    : `<span class="text-amber-600 font-bold">⏳ Eegaa Jira</span>`;
-                return `<div class="flex justify-between bg-slate-50 p-2 rounded-lg border border-slate-100">
-                    <span>Gatii: <strong>${b.amount} Br</strong> (Ref: ${b.refId})</span>
-                    ${st}
-                </div>`;
-            }).join('');
-        };
-
-        const auctionsQuery = query(collection(db, "auctions"), orderBy("createdAt", "asc"));
-        onSnapshot(auctionsQuery, (snap) => {
-            if (snap.empty) {
-                items = [];
-                document.getElementById('customerView').classList.add('hidden');
-                document.getElementById('emptyAuctionsView').classList.remove('hidden');
-                return;
-            }
-
-            document.getElementById('emptyAuctionsView').classList.add('hidden');
-            document.getElementById('customerView').classList.remove('hidden');
-
-            items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            if (!activeItemId || !items.some(it => it.id === activeItemId)) {
-                activeItemId = items[0].id;
-                localStorage.setItem('howlow_active_item_id', activeItemId);
-            }
-
-            if (!unsubBids) {
-                subscribeToItemBids(activeItemId);
-            }
-
-            applyConfigToUI();
-            const active = getActiveItem();
-            if (active) {
-                recordViewOnce(active);
-            }
-        }, (err) => {
-            console.error("Auctions snapshot error:", err);
-        });
-    </script>
-</body>
-</html>
+onSnapshot(query(collection(db, 'auctions'), orderBy('createdAt', 'asc')), s => {
+  items = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  const first = !unsub; if (cur() && (first || cur().id !== aid)) { aid = cur().id; pick(aid); } else render();
+}, e => { $('empty').hidden = false; $('empty').textContent = 'Dogoggora daataa: ' + e.code; });
+</script>
+</body></html>
